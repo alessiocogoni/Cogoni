@@ -98,7 +98,7 @@
     field.addEventListener('change',()=>item.sync());
     field.addEventListener('invalid',event=>{
       event.preventDefault();trigger.setAttribute('aria-invalid','true');
-      if(!active){trigger.focus();open(item);trigger.setAttribute('aria-invalid','true');}
+      if(!active&&form.querySelector(':invalid')===field){trigger.focus();open(item);trigger.setAttribute('aria-invalid','true');}
     });
     field.before(wrapper);wrapper.append(field,trigger);document.body.append(panel);
     label.htmlFor=trigger.id;field.tabIndex=-1;field.setAttribute('aria-hidden','true');field.classList.add('rich-select-native');
