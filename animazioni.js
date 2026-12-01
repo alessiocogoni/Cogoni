@@ -98,6 +98,7 @@
   /* ---------- Comparsa degli elementi mentre si scorre ---------- */
   const groups = [
     ['.section-heading', 0, ''],
+    ['.service-card', .08, ''],
     ['.work-toolbar', .1, ''],
     ['.project', .12, ''],
     ['.about-mark', 0, 'reveal-left'],
