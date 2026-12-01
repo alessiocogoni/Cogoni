@@ -100,26 +100,30 @@ const projects = {
 
 const menu = document.querySelector('.menu-toggle');
 const navigation = document.getElementById('navigation');
+const dropdown = document.getElementById('navDropdown');
 const dialog = document.getElementById('projectDialog');
 let opener;
 
-function closeMenu() {
-  menu.setAttribute('aria-expanded', 'false');
-  navigation.classList.remove('open');
+function closeMenu(restoreFocus = false) {
+  if (!dropdown.open) return;
+  dropdown.open = false;
+  if (restoreFocus) menu.focus({preventScroll: true});
 }
 
-menu.addEventListener('click', () => {
-  const open = menu.getAttribute('aria-expanded') !== 'true';
-  menu.setAttribute('aria-expanded', String(open));
-  navigation.classList.toggle('open', open);
+navigation.querySelectorAll('a').forEach(link => link.addEventListener('click', () => closeMenu()));
+document.addEventListener('pointerdown', event => {
+  if (dropdown.open && !dropdown.contains(event.target)) closeMenu();
 });
-navigation.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
+document.addEventListener('focusin', event => {
+  if (dropdown.open && !dropdown.contains(event.target)) closeMenu();
+});
 document.addEventListener('keydown', event => {
-  if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
-    closeMenu();
-    menu.focus();
+  if (event.key === 'Escape' && dropdown.open) {
+    event.preventDefault();
+    closeMenu(true);
   }
 });
+window.addEventListener('pageshow', () => closeMenu());
 
 const cards = [...document.querySelectorAll('.project')];
 const filters = [...document.querySelectorAll('[data-filter]')];
