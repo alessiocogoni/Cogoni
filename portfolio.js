@@ -19,6 +19,10 @@ const projects = {
         ]
       ],
       [
+        "Il valore del progetto",
+        "Un percorso unico per valorizzare l’alloggio e facilitare le richieste di soggiorno."
+      ],
+      [
         "Apri il progetto",
         "Prova la demo online: usa dati di esempio e non invia nessuna richiesta."
       ]
@@ -43,6 +47,10 @@ const projects = {
           "Carrello e gestione degli ordini.",
           "Pannello amministrativo e dati gestiti dal server."
         ]
+      ],
+      [
+        "Il valore del progetto",
+        "Una base digitale per presentare i prodotti e organizzare catalogo e ordini."
       ],
       [
         "Apri il progetto",
@@ -76,13 +84,17 @@ const projects = {
         "HTML, CSS e JavaScript. La versione dimostrativa conserva i dati nel browser; il progetto comprende anche un backend Node.js con SQLite per la modalità gestita."
       ],
       [
+        "Il valore del progetto",
+        "Un unico spazio di lavoro per raccogliere informazioni, pianificare attività e documentare le verifiche."
+      ],
+      [
         "Apri il progetto",
         "Accedi alla piattaforma dimostrativa in sviluppo. Usa dati di esempio, non informazioni aziendali riservate. La guida e gli screening non certificano la conformità né sostituiscono una valutazione legale."
       ]
     ],
     "demo": "https://alessiocogoni.github.io/ai-act/",
     "demoLabel": "Accedi alla piattaforma AI ACT",
-    "action": "Parliamo di una collaborazione"
+    "action": "Parliamo della tua applicazione gestionale"
   }
 };
 
@@ -156,7 +168,7 @@ function showProject(button) {
   demo.rel = 'noopener noreferrer';
   const contact = createElement('a', project.action, 'text-link');
   contact.href = '#contatti';
-  contact.addEventListener('click', () => dialog.close());
+  contact.addEventListener('click', () => { selectService(({titina:"web",daale:"commerce","ai-act":"application"})[button.dataset.project]); dialog.close(); });
   actions.append(demo, contact);
   dialog.showModal();
   dialog.scrollTop = 0;
@@ -180,71 +192,67 @@ dialog.addEventListener('close', () => {
 const email = 'acogoni06@gmail.com';
 const contactForm = document.getElementById('contactForm');
 const contactStatus = document.getElementById('contactStatus');
-const contactEndpoint = `https://formsubmit.co/ajax/${email}`;
-
-function showContactStatus(text, withFallback = false, reason = '') {
-  contactStatus.textContent = text;
-  contactStatus.dataset.state = withFallback ? 'error' : (text.startsWith('Messaggio inviato') ? 'ok' : 'info');
-  if (reason) contactStatus.append(` (Motivo: ${reason}.)`);
-  if (!withFallback) return;
-  const link = document.createElement('a');
-  link.href = `mailto:${email}`;
-  link.textContent = email;
-  contactStatus.append(' Puoi scrivermi direttamente a ', link, ' oppure su WhatsApp.');
+const fallback = document.getElementById('contactFallback');
+const draft = document.getElementById('contactDraft');
+const copy = document.getElementById('contactCopy');
+const contactEndpoint = 'https://formsubmit.co/ajax/' + email;
+let sending = false, fallbackText = '';
+function selectService(value) {
+  const field = document.getElementById('contactType');
+  if (value && Array.from(field.options).some(option => option.value === value)) field.value = value;
 }
-
-contactForm.addEventListener('submit', async event => {
+document.querySelectorAll('[data-service]').forEach(link => link.addEventListener('click', () => selectService(link.dataset.service)));
+function readRequest() {
+  const get = id => document.getElementById(id).value.trim();
+  const selected = id => {const node=document.getElementById(id);return node.value ? node.options[node.selectedIndex].text : '';};
+  return {name:get('contactName'),email:get('contactEmail'),company:get('contactCompany'),type:selected('contactType'),budget:selected('contactBudget'),timing:selected('contactTiming'),message:get('contactMessage'),privacy:document.getElementById('contactPrivacy').checked};
+}
+function requestText(v) {
+  return ['Nome: '+v.name,'Email: '+v.email,v.company?'Azienda: '+v.company:'','Servizio: '+v.type,v.budget?'Budget indicativo: '+v.budget:'',v.timing?'Tempistiche: '+v.timing:'','','Descrizione:',v.message].filter((line,i)=>line||i>=6).join('\n');
+}
+function validateRequest(v) {
+  if(!v.name||!v.message||!v.type)return 'Completa nome, servizio e descrizione del progetto.';
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email))return 'Inserisci un indirizzo email valido.';
+  if(!v.privacy)return 'Prendi visione dell’informativa privacy prima di inviare.';
+  return '';
+}
+function makePayload(v) {
+  return {name:v.name,email:v.email,'Azienda':v.company||'Non indicata','Tipo di richiesta':v.type,'Budget indicativo':v.budget||'Non indicato','Tempistiche':v.timing||'Non indicate','Messaggio':v.message,'Informativa privacy':'Presa visione',_subject:'Richiesta di progetto - '+v.type,_template:'box',_captcha:'false',_url:'https://alessiocogoni.github.io/Cogoni/'};
+}
+function showContactStatus(text,state='info') {
+  contactStatus.textContent=text;contactStatus.dataset.state=state;
+}
+function showFallback(values) {
+  fallbackText=requestText(values);
+  draft.href='mailto:'+email+'?subject='+encodeURIComponent('Richiesta di progetto - '+values.type)+'&body='+encodeURIComponent(fallbackText);
+  fallback.hidden=false;
+}
+copy.addEventListener('click',async()=>{
+  if(!fallbackText)return;
+  try {await navigator.clipboard.writeText(fallbackText);showContactStatus('Richiesta copiata. Incollala nella tua email.');}
+  catch {showContactStatus('Copia non disponibile. Apri la bozza email oppure seleziona il testo nel modulo.','error');}
+});
+contactForm.addEventListener('submit',async event=>{
   event.preventDefault();
-  const name = document.getElementById('contactName').value.trim();
-  const sender = document.getElementById('contactEmail').value.trim();
-  const message = document.getElementById('contactMessage').value.trim();
-  const type = document.getElementById('contactType').value;
-  const button = contactForm.querySelector('button[type="submit"]');
-
-  if (!name || !message) {
-    showContactStatus('Inserisci il tuo nome e qualche dettaglio sul progetto.');
-    return;
-  }
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(sender)) {
-    showContactStatus('Inserisci un indirizzo email valido, così posso risponderti.');
-    return;
-  }
-  // Campo trappola per i bot: una persona non lo vede e non lo compila.
-  if (document.getElementById('contactWebsite').value) {
-    contactForm.reset();
-    showContactStatus('Messaggio inviato. Grazie, ti rispondo presto.');
-    return;
-  }
-
-  button.disabled = true;
+  if(sending)return;
+  const values=readRequest(), error=validateRequest(values);
+  if(error){showContactStatus(error,'error');return;}
+  if(document.getElementById('contactWebsite').value){showContactStatus('Invio bloccato. Riprova oppure usa il contatto diretto.','error');return;}
+  const button=contactForm.querySelector('button[type="submit"]');
+  sending=true;button.disabled=true;fallback.hidden=true;
+  const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),15000);
   showContactStatus('Invio in corso…');
   try {
-    const response = await fetch(contactEndpoint, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-      body: JSON.stringify({
-        name,
-        email: sender,
-        'Tipo di richiesta': type,
-        'Messaggio': message,
-        _subject: `Richiesta del progetto: ${type} - ${name}`,
-        _template: 'box',
-        _autoresponse: 'Grazie per il messaggio, ti rispondo entro 48 ore.',
-        _captcha: 'false'
-      })
-    });
-    const result = await response.json().catch(() => ({}));
-    if (!response.ok || String(result.success) !== 'true') throw new Error(result.message || 'Invio non riuscito');
-    contactForm.reset();
-    showContactStatus('Messaggio inviato. Grazie, ti rispondo presto.');
-  } catch (error) {
-    console.error('Invio modulo contatti non riuscito:', error);
-    const reason = error instanceof TypeError
-      ? 'il servizio di invio non è raggiungibile, forse bloccato dal browser o da un\u2019estensione'
-      : String(error.message || 'risposta non valida').slice(0, 200);
-    showContactStatus('Non sono riuscito a inviare il messaggio.', true, reason);
-  } finally {
-    button.disabled = false;
-  }
+    const response=await fetch(contactEndpoint,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(makePayload(values)),signal:controller.signal});
+    const result=await response.json().catch(()=>({}));
+    if(!response.ok||String(result.success)!=='true'||/activat|confirm your|verify your/i.test(String(result.message||'')))throw new Error('Invio non confermato');
+    // Keep the text available even after the provider accepts the request.
+    showContactStatus('Richiesta accettata dal servizio di invio. Grazie per avermi contattato!','ok');
+    contactForm.reset();fallbackText='';
+  } catch {
+    showContactStatus('Non è stato possibile confermare l’invio. I dati sono ancora nel modulo: puoi aprire una bozza email o copiare la richiesta.','error');
+    showFallback(values);
+  } finally {clearTimeout(timeout);sending=false;button.disabled=false;}
 });
-document.getElementById('year').textContent = new Date().getFullYear();
+contactForm.addEventListener('input',()=>{if(!sending){fallback.hidden=true;fallbackText='';}});
+document.getElementById('year').textContent=new Date().getFullYear();
