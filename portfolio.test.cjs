@@ -107,3 +107,55 @@ test("manual carousel: all projects selectable, front card opens normally",()=>{
   cards[1].click({preventDefault(){prevented=true}});assert.equal(prevented,true);assert.equal(cards[1].dataset.pos,"0");
   assert.equal(cards[1].attrs["aria-hidden"],"false");
 });
+
+test("rich selects: native values, one floating panel, viewport clamp, keyboard and reset",async()=>{
+  const script=fs.readFileSync(path.join(root,"contact-selects.js"),"utf8");
+  const events={},winEvents={},microtasks=[],elements=[];let doc;
+  class N {
+    constructor(tag){this.tagName=tag;this.children=[];this.attrs={};this.events={};this.style={};this.dataset={};this.hidden=false;this.scrollTop=0;this.scrollHeight=600;this.classList={add(){},toggle(){}};elements.push(this);}
+    append(...nodes){for(const node of nodes){node.parent=this;this.children.push(node);}}
+    before(node){node.parent=this.parent;}
+    setAttribute(k,v){this.attrs[k]=v;}
+    removeAttribute(k){delete this.attrs[k];}
+    addEventListener(k,fn){(this.events[k]??=[]).push(fn);}
+    dispatchEvent(e){for(const fn of this.events[e.type]||[])fn(e);}
+    contains(n){return n===this||this.children.some(child=>child.contains(n));}
+    focus(){doc.activeElement=this;for(const fn of events.focusin||[])fn({target:this});}
+    getBoundingClientRect(){const width=parseFloat(this.style.width)||200,height=this.className==="rich-select-panel"?Math.min(parseFloat(this.style.maxHeight)||410,410):70,left=parseFloat(this.style.left)||250,top=parseFloat(this.style.top)||300;return {width,height,left,top,right:left+width,bottom:top+height};}
+    get value(){return this.options?.[this.selectedIndex]?.value||'';}
+    set value(v){this.selectedIndex=this.options.findIndex(o=>o.value===v);}
+  }
+  const ids=["contactType","contactBudget","contactTiming"];
+  const values=[["","web","commerce"],["","under500","unknown"],["","soon","month"]];
+  const fields=ids.map((id,i)=>{const n=new N("select");n.id=id;n.selectedIndex=0;n.options=values[i].map(value=>({value,text:value||"Seleziona",dataset:{icon:"help",description:"Descrizione "+value}}));return n;});
+  const labels=Object.fromEntries(ids.map(id=>[id,new N("label")]));
+  const form=new N("form");form.querySelector=sel=>sel===":invalid"?fields[0]:labels[sel.match(/"([^"]+)"/)[1]];form.querySelectorAll=()=>fields;
+  const body=new N("body");
+  doc={activeElement:null,body,documentElement:{clientWidth:320},getElementById:id=>id==="contactForm"?form:undefined,createElement:tag=>new N(tag),addEventListener(k,fn){(events[k]??=[]).push(fn);}};
+  const win={innerHeight:568,addEventListener(k,fn){winEvents[k]=fn;}};
+  class E{constructor(type){this.type=type;this.preventDefault=()=>{};}}
+  new Function("document","window","Event","queueMicrotask",script)(doc,win,E,fn=>microtasks.push(fn));
+  const get=id=>elements.find(n=>n.id===id);
+  const triggers=ids.map(id=>get(id+"Button")),panels=ids.map(id=>get(id+"Options"));
+  assert.ok(triggers.every(Boolean));assert.ok(panels.every(p=>p.hidden));
+  assert.ok(fields.every(f=>f.value===""));
+  triggers[0].dispatchEvent(new E("click"));assert.equal(panels[0].hidden,false);assert.equal(triggers[0].attrs["aria-expanded"],"true");
+  assert.ok(parseFloat(panels[0].style.left)>=10);assert.ok(parseFloat(panels[0].style.left)+parseFloat(panels[0].style.width)<=310);
+  panels[0].dispatchEvent({type:"keydown",key:"End",preventDefault(){}});assert.equal(doc.activeElement,panels[0].children[2]);
+  panels[0].children[2].dispatchEvent(new E("click"));assert.equal(fields[0].value,"commerce");assert.equal(panels[0].hidden,true);assert.equal(get("contactTypeValue").textContent,"commerce");
+  fields[0].value="web";fields[0].dispatchEvent(new E("change"));assert.equal(get("contactTypeValue").textContent,"web");
+  triggers[1].dispatchEvent(new E("click"));triggers[2].dispatchEvent(new E("click"));assert.equal(panels[1].hidden,true);assert.equal(panels[2].hidden,false);
+  for(const fn of events.keydown)fn({key:"Escape",preventDefault(){}});assert.equal(panels[2].hidden,true);assert.equal(doc.activeElement,triggers[2]);
+  fields[0].selectedIndex=0;fields[0].dispatchEvent(new E("invalid"));assert.equal(triggers[0].attrs["aria-invalid"],"true");assert.equal(panels[0].hidden,false);
+  for(const fn of events.pointerdown)fn({target:body});assert.equal(panels[0].hidden,true);
+  fields.forEach(f=>f.selectedIndex=0);form.dispatchEvent(new E("reset"));microtasks.forEach(fn=>fn());assert.equal(get("contactTypeValue").textContent,"Seleziona");
+});
+test("all three native selects retain their default blank option and explanatory descriptions",()=>{
+  for(const id of ["contactType","contactBudget","contactTiming"]){
+    const select=html.match(new RegExp('<select [^>]*id="'+id+'"[^>]*>[\\s\\S]*?</select>'))[0];
+    const opts=[...select.matchAll(/<option value="([^"]*)" data-icon="[^"]+" data-description="([^"]+)">/g)];
+    assert.equal(opts.length,id==="contactType"?7:id==="contactBudget"?6:5);
+    assert.equal(opts[0][1],"");assert.ok(!select.includes(" selected"));
+    assert.equal(/ required/.test(select),id==="contactType");
+  }
+});
