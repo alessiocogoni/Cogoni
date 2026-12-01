@@ -17,8 +17,6 @@
     const dots = Array.from(showcase.querySelectorAll('.showcase-dot'));
     const total = cards.length;
     let current = 0;
-    let timer = null;
-
     function render() {
       cards.forEach((card, i) => {
         const pos = (i - current + total) % total;
@@ -33,45 +31,15 @@
       });
     }
     function go(index) { current = (index + total) % total; render(); }
-    function stop() { if (timer) { clearInterval(timer); timer = null; } }
-    function play() {
-      stop();
-      if (reduced || total < 2) return;
-      timer = setInterval(() => go(current + 1), 4800);
-    }
     showcase.classList.add('is-live');
     render();
-    play();
-
-    dots.forEach((dot, i) => dot.addEventListener('click', () => { go(i); play(); }));
-    showcase.addEventListener('pointerenter', stop);
-    showcase.addEventListener('pointerleave', play);
-    showcase.addEventListener('focusin', stop);
-    showcase.addEventListener('focusout', play);
-    document.addEventListener('visibilitychange', () => (document.hidden ? stop() : play()));
-
-    // Clic: la scheda dietro passa avanti, quella davanti apre il progetto con un'animazione.
+    dots.forEach((dot, i) => dot.addEventListener('click', () => go(i)));
     cards.forEach((card, i) => {
       card.addEventListener('click', event => {
         if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button) return;
-        if (card.dataset.pos !== '0') { event.preventDefault(); go(i); play(); return; }
-        if (reduced) return;
-        event.preventDefault();
-        const veil = document.createElement('div');
-        veil.className = 'enter-veil ' + card.dataset.demo;
-        veil.style.setProperty('--x', (event.clientX || window.innerWidth / 2) + 'px');
-        veil.style.setProperty('--y', (event.clientY || window.innerHeight / 2) + 'px');
-        veil.setAttribute('aria-hidden', 'true');
-        const label = document.createElement('span');
-        label.textContent = card.dataset.name;
-        veil.append(label);
-        document.body.append(veil);
-        requestAnimationFrame(() => requestAnimationFrame(() => veil.classList.add('on')));
-        setTimeout(() => { window.location.href = card.href; }, 900);
+        if (card.dataset.pos !== '0') { event.preventDefault(); go(i); }
       });
     });
-    // Tornando indietro dal progetto la pagina non deve restare coperta.
-    window.addEventListener('pageshow', () => document.querySelectorAll('.enter-veil').forEach(v => v.remove()));
   }
 
   if (reduced) return;
@@ -95,44 +63,7 @@
   }, { passive: true });
   onScroll();
 
-  /* ---------- Comparsa degli elementi mentre si scorre ---------- */
-  const groups = [
-    ['.section-heading', 0, ''],
-    ['.service-card', .08, ''],
-    ['.work-toolbar', .1, ''],
-    ['.project', .12, ''],
-    ['.about-mark', 0, 'reveal-left'],
-    ['.about-copy > *', .08, 'reveal-right'],
-    ['.process-grid article', .14, ''],
-    ['.social-card', .12, ''],
-    ['.contact-intro', 0, 'reveal-left'],
-    ['.contact form', .15, 'reveal-right']
-  ];
-  const targets = [];
-  groups.forEach(([selector, step, extra]) => {
-    document.querySelectorAll(selector).forEach((el, i) => {
-      if (el.offsetParent === null && getComputedStyle(el).display === 'none') return; // elemento nascosto su questo schermo
-      el.classList.add('reveal');
-      if (extra) el.classList.add(extra);
-      el.style.setProperty('--d', (i * step).toFixed(2) + 's');
-      targets.push(el);
-    });
-  });
-
-  if ('IntersectionObserver' in window) {
-    const io = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (!entry.isIntersecting) return;
-        entry.target.classList.add('in');
-        io.unobserve(entry.target);
-      });
-    }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
-    // Si nasconde solo dopo aver registrato gli elementi, così nulla resta invisibile per errore.
-    targets.forEach(el => io.observe(el));
-    root.classList.add('anim-ready');
-  } else {
-    targets.forEach(el => el.classList.add('in'));
-  }
+  // Keep all sections visible at all times. No scroll-dependent content hiding.
 
   /* ---------- Parallasse della prima schermata ---------- */
   const art = document.querySelector('.hero-art');
