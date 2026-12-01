@@ -59,3 +59,50 @@ test("double submit suppressed and changes during send preserved",async()=>{
 test("honeypot does not send or falsely confirm delivery",async()=>{
   let sends=0;const f=fixture(async()=>{sends++;return response({success:true});});f.nodes.contactWebsite.value="bot";await f.submit();assert.equal(sends,0);assert.equal(f.nodes.contactStatus.dataset.state,"error");
 });
+
+test("client journey: approved menu, FAQ and social placement",()=>{
+  assert.ok(html.includes('id="navDropdown"'));
+  for(const id of ["inizio","servizi","progetti","profilo","metodo","faq","contatti","social"])assert.ok(html.includes('href="#'+id+'"'));
+  assert.equal((html.match(/class="faq-item"/g)||[]).length,6);
+  assert.equal((html.match(/class="project-detail-link"/g)||[]).length,3);
+  assert.ok(html.indexOf('id="faq"')<html.indexOf('id="contatti"'));
+  assert.ok(html.indexOf('id="contatti"')<html.indexOf('id="social"'));
+  const serviceValues=[...html.matchAll(/data-service="([^"]+)"/g)].map(m=>m[1]);
+  assert.equal(serviceValues.length,4);
+  const typeOptions=html.match(/<select id="contactType"[\s\S]*?<\/select>/)[0];
+  for(const value of serviceValues)assert.ok(typeOptions.includes('value="'+value+'"'));
+  assert.ok(typeOptions.includes('<option value="">'));
+});
+test("navigation closes after selection, escape and outside click; focus follows section",()=>{
+  const events={},winEvents={};let focused="",prevented=false;
+  const ids=["inizio","servizi","progetti","profilo","metodo","faq","contatti","social"];
+  const links=ids.map(id=>({attrs:{href:"#"+id},getAttribute(k){return this.attrs[k]},setAttribute(k,v){this.attrs[k]=v},removeAttribute(k){delete this.attrs[k]},addEventListener(k,fn){this[k]=fn}}));
+  const summary={focus(){focused="menu"}};
+  const nav={querySelectorAll(){return links}};
+  const dropdown={open:false,contains(target){return [summary,nav,this,...links].includes(target)}};
+  const sections=Object.fromEntries(ids.map(id=>[id,{querySelector(){return {hasAttribute(){return false},setAttribute(){},focus(){focused=id}}}}]));
+  const doc={querySelector(){return summary},getElementById(id){return id==="navigation"?nav:id==="navDropdown"?dropdown:id==="projectDialog"?{}:sections[id]},addEventListener(k,fn){events[k]=fn}};
+  const win={location:{hash:""},addEventListener(k,fn){winEvents[k]=fn}};
+  new Function("document","window",source.slice(source.indexOf("const menu ="),source.indexOf("const cards =")))(doc,win);
+  assert.equal(links[0].attrs["aria-current"],"location");
+  dropdown.open=true;events.pointerdown({target:summary});assert.equal(dropdown.open,true);
+  events.pointerdown({target:{}});assert.equal(dropdown.open,false);
+  dropdown.open=true;events.focusin({target:{}});assert.equal(dropdown.open,false);
+  dropdown.open=true;events.keydown({key:"Escape",preventDefault(){prevented=true}});assert.equal(dropdown.open,false);assert.equal(focused,"menu");assert.equal(prevented,true);
+  dropdown.open=true;links[1].click({});assert.equal(dropdown.open,false);assert.equal(focused,"servizi");assert.equal(links[1].attrs["aria-current"],"location");
+  win.location.hash="#contatti";winEvents.hashchange();assert.equal(links[6].attrs["aria-current"],"location");
+});
+test("manual carousel: all projects selectable, front card opens normally",()=>{
+  const script=fs.readFileSync(path.join(root,"animazioni.js"),"utf8");
+  function node(){return {dataset:{},attrs:{},classList:{add(){},toggle(){}},setAttribute(k,v){this.attrs[k]=v},addEventListener(k,fn){this[k]=fn}};}
+  const cards=[node(),node(),node()],dots=[node(),node(),node()];
+  const showcase=node();showcase.querySelectorAll=sel=>sel===".showcase-card"?cards:dots;
+  const doc={documentElement:{},querySelector:sel=>sel===".showcase"?showcase:null};
+  const win={matchMedia:q=>({matches:q.includes("reduced-motion")})};
+  new Function("document","window",script)(doc,win);
+  assert.equal(cards[0].dataset.pos,"0");assert.equal(dots[0].attrs["aria-pressed"],"true");
+  dots[2].click();assert.equal(cards[2].dataset.pos,"0");assert.equal(cards[2].tabIndex,0);assert.equal(cards[0].tabIndex,-1);
+  let prevented=false;cards[2].click({preventDefault(){prevented=true}});assert.equal(prevented,false);
+  cards[1].click({preventDefault(){prevented=true}});assert.equal(prevented,true);assert.equal(cards[1].dataset.pos,"0");
+  assert.equal(cards[1].attrs["aria-hidden"],"false");
+});
