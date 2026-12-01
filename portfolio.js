@@ -245,13 +245,14 @@ contactForm.addEventListener('submit',async event=>{
   try {
     const response=await fetch(contactEndpoint,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(makePayload(values)),signal:controller.signal});
     const result=await response.json().catch(()=>({}));
-    if(!response.ok||String(result.success)!=='true'||/activat|confirm your|verify your/i.test(String(result.message||'')))throw new Error('Invio non confermato');
-    // Keep the text available even after the provider accepts the request.
-    showContactStatus('Richiesta accettata dal servizio di invio. Grazie per avermi contattato!','ok');
-    contactForm.reset();fallbackText='';
+    if(!response.ok||String(result.success)!=='true'||/activat|confirm your|verify your|confirmation email/i.test(String(result.message||'')))throw new Error('Invio non confermato');
+    // Do not discard any edits made while the network request was pending.
+    const unchanged=JSON.stringify(readRequest())===JSON.stringify(values);
+    showContactStatus(unchanged?'Richiesta accettata dal servizio di invio. Grazie per avermi contattato!':'La richiesta precedente è stata accettata. Le nuove modifiche sono ancora nel modulo.','ok');
+    if(unchanged)contactForm.reset();fallbackText='';
   } catch {
     showContactStatus('Non è stato possibile confermare l’invio. I dati sono ancora nel modulo: puoi aprire una bozza email o copiare la richiesta.','error');
-    showFallback(values);
+    showFallback(readRequest());
   } finally {clearTimeout(timeout);sending=false;button.disabled=false;}
 });
 contactForm.addEventListener('input',()=>{if(!sending){fallback.hidden=true;fallbackText='';}});
