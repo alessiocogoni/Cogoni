@@ -236,6 +236,7 @@ function selectService(value) {
   const field = document.getElementById('contactType');
   if (value && Array.from(field.options).some(option => option.value === value)) {
     field.value = value;
+    field.dispatchEvent(new Event('change', {bubbles:true}));
     if (!sending) { fallback.hidden = true; fallbackText = ''; showContactStatus(''); }
   }
 }
