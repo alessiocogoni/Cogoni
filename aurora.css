@@ -389,3 +389,33 @@ main>section h1:focus,main>section h2:focus{outline:none}
 @media(max-width:760px){.hero-grid{padding-block:40px 36px}.hero-art{margin-bottom:42px}.hero h1{max-width:100%}.project-actions{gap:7px}.project-detail-link,.project-actions .project-direct{min-height:44px}}
 @media(max-width:480px){.hero-assurance{gap:8px 10px}.hero-art{min-height:390px}.faq-item summary{padding:15px 16px}.faq-item p{margin-inline:16px}.faq-contact .button{width:100%}}
 @media(prefers-reduced-motion:reduce){.faq-plus{transition:none}}
+
+/* Rich service, budget and timing dropdowns: floating panels, no layout shift on opening. */
+.contact .rich-select-wrap{position:relative;min-width:0}
+.contact .rich-select-native{position:absolute!important;width:1px!important;height:1px!important;min-height:0!important;max-width:1px!important;margin:0!important;padding:0!important;border:0!important;opacity:0;pointer-events:none;clip-path:inset(50%);overflow:hidden}
+.contact .rich-select-trigger{display:flex;align-items:center;gap:10px;width:100%;min-height:88px;padding:12px;background:linear-gradient(145deg,#FFFFFF,#F2FAFF);color:#17334F;border:1px solid #A9CCE5;border-radius:13px;box-shadow:0 3px 12px #28628E0B;text-align:left;cursor:pointer;line-height:1.35}
+.contact .rich-select-trigger:hover,.contact .rich-select-trigger[aria-expanded="true"]{border-color:#6FB6E4;background:linear-gradient(145deg,#FFFFFF,#E2F3FF)}
+.contact .rich-select-trigger[aria-expanded="true"]{box-shadow:0 0 0 3px #1476B81A}
+.contact .rich-select-trigger[aria-invalid="true"]{border-color:#C86A79;box-shadow:0 0 0 3px #C86A791A}
+.contact .rich-select-trigger:focus-visible,.rich-select-option:focus-visible{outline:2px solid #1476B8;outline-offset:2px}
+.rich-select-icon{display:grid;place-items:center;flex:0 0 36px;width:36px;height:36px;border-radius:10px;color:#176BA6;background:linear-gradient(145deg,#F0FAFF,#CCE9FC);border:1px solid #C2DFF2}
+.rich-select-icon svg{width:19px;height:19px}
+.rich-select-copy{display:grid;gap:4px;flex:1;min-width:0}
+.rich-select-title{display:block;font:600 14px/1.35 system-ui,sans-serif;overflow-wrap:anywhere;color:#17334F}
+.rich-select-description{display:block;font:400 12px/1.45 system-ui,sans-serif;color:#4C6680;overflow-wrap:anywhere}
+.rich-select-trigger .rich-select-description{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.rich-select-trigger:not(.has-value) .rich-select-title{color:#365B78}
+.rich-select-chevron{flex:none;color:#176BA6}
+.rich-select-chevron svg{display:block;width:17px;height:17px}
+.rich-select-trigger[aria-expanded="true"] .rich-select-chevron{transform:rotate(180deg)}
+.rich-field-hint{margin-top:7px}
+.rich-select-panel{position:fixed;z-index:120;display:flex;flex-direction:column;gap:5px;padding:8px;overflow:auto;overscroll-behavior:contain;background:linear-gradient(145deg,#FFFFFF,#F3FAFF 55%,#E2F3FF);border:1px solid #AACFE8;border-radius:17px;box-shadow:0 16px 48px #245E8A29,0 3px 12px #245E8A12;color:#17334F;scrollbar-color:#9AC9E7 #F4FAFF}
+.rich-select-panel[hidden]{display:none!important}
+.rich-select-option{display:flex;align-items:center;gap:10px;flex:none;width:100%;min-height:64px;padding:10px;border:1px solid transparent;border-radius:11px;background:transparent;text-align:left;color:#17334F;cursor:pointer}
+.rich-select-option:hover,.rich-select-option:focus-visible{background:linear-gradient(120deg,#FFFFFF,#DDF1FF);border-color:#B8DDF4}
+.rich-select-option[aria-selected="true"]{background:linear-gradient(120deg,#E7F5FF,#D3EBFC);border-color:#9DCDEA}
+.rich-select-check{display:grid;place-items:center;flex:none;width:18px;height:18px;visibility:hidden;color:#176BA6}
+.rich-select-check svg{width:18px;height:18px}
+.rich-select-option[aria-selected="true"] .rich-select-check{visibility:visible}
+@media(min-width:901px) and (max-width:1250px){.contact .rich-select-trigger{gap:7px;padding:10px}.rich-select-trigger .rich-select-icon{width:30px;height:30px;flex-basis:30px}.rich-select-trigger .rich-select-title{font-size:13px}}
+@media(max-width:480px){.contact .rich-select-trigger{min-height:76px}.rich-select-option{padding:10px 8px;min-height:65px}.rich-select-description{font-size:12px}}
