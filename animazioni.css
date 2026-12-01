@@ -322,3 +322,14 @@ footer { border-top: 1px solid #ffffff1c; }
 .enter-veil.ai-act{background:linear-gradient(135deg,#30264C,#8063BE)}
 .showcase:not(.is-live) .showcase-card:not(:first-child){display:none}
 @media(max-width:760px){.showcase [data-demo="ai-act"] .ai-preview{height:150px;padding:12px}.showcase-nav{gap:5px}.showcase-dot{padding:0 10px;font-size:11px;white-space:nowrap}}
+
+/* Match the existing night-blue, indigo and champagne theme. */
+.services{--muted:#b9bfdc;--line:#ffffff26;color:var(--paper)}
+.service-card{background:linear-gradient(145deg,#222653,#151838);border:1px solid #ffffff26;box-shadow:0 12px 30px #00000028}
+.service-card p,.hero-copy .hero-description,.contact-channel small,.contact-next p,.form-intro{color:#c3c8df}
+.service-number{color:#a6add0}
+.work .project-direct{color:#ecc98f}
+.contact form{max-width:760px}
+.contact-privacy input[type=checkbox]{accent-color:#ecc98f}
+@media(min-width:901px){.contact{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,70px)}.contact-intro{justify-self:end;width:100%;max-width:560px}.contact form{justify-self:start}}
+@media(max-width:760px){.topbar nav{background:#0d1229}.topbar nav a{padding:12px 10px}.hero-grid{gap:36px}.hero-actions{max-width:100%}}
