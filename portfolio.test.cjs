@@ -10,6 +10,7 @@ function fixture(fetchImpl) {
   class Node {
     constructor(value=""){this.value=value;this.hidden=true;this.checked=false;this.dataset={};this.events={};this.textContent="";this.disabled=false;}
     addEventListener(type,fn){this.events[type]=fn;}
+    dispatchEvent(event){this.events[event.type]?.(event);return true;}
     querySelector(){return this.button;}
     reset(){this.resetCount=(this.resetCount||0)+1;}
   }
@@ -25,7 +26,7 @@ function fixture(fetchImpl) {
   const links=[{dataset:{service:"commerce"},addEventListener(type,fn){this.click=fn;}}];
   const clipboard=[];
   const doc={getElementById:id=>nodes[id],querySelectorAll:()=>links};
-  const api=new Function("document","navigator","fetch","AbortController","setTimeout","clearTimeout",source.slice(source.indexOf("const email = '"))+"\nreturn {selectService,readRequest,validateRequest,makePayload,requestText};")(doc,{clipboard:{writeText:async text=>clipboard.push(text)}},fetchImpl,AbortController,()=>1,()=>{});
+  const api=new Function("document","navigator","fetch","AbortController","setTimeout","clearTimeout","Event",source.slice(source.indexOf("const email = '"))+"\nreturn {selectService,readRequest,validateRequest,makePayload,requestText};")(doc,{clipboard:{writeText:async text=>clipboard.push(text)}},fetchImpl,AbortController,()=>1,()=>{},class {constructor(type){this.type=type;}});
   return {nodes,api,links,clipboard,submit:()=>nodes.contactForm.events.submit({preventDefault(){}})};
 }
 const response=(data,ok=true)=>({ok,json:async()=>data});
@@ -69,9 +70,9 @@ test("client journey: approved menu, FAQ and social placement",()=>{
   assert.ok(html.indexOf('id="contatti"')<html.indexOf('id="social"'));
   const serviceValues=[...html.matchAll(/data-service="([^"]+)"/g)].map(m=>m[1]);
   assert.equal(serviceValues.length,4);
-  const typeOptions=html.match(/<select id="contactType"[\s\S]*?<\/select>/)[0];
+  const typeOptions=html.match(/<select [^>]*id="contactType"[\s\S]*?<\/select>/)[0];
   for(const value of serviceValues)assert.ok(typeOptions.includes('value="'+value+'"'));
-  assert.ok(typeOptions.includes('<option value="">'));
+  assert.ok(typeOptions.includes('<option value="" '));
 });
 test("navigation closes after selection, escape and outside click; focus follows section",()=>{
   const events={},winEvents={};let focused="",prevented=false;
