@@ -103,6 +103,7 @@ const navigation = document.getElementById('navigation');
 const dropdown = document.getElementById('navDropdown');
 const dialog = document.getElementById('projectDialog');
 let opener;
+let contactDestination = false;
 
 function closeMenu(restoreFocus = false) {
   if (!dropdown.open) return;
@@ -110,7 +111,29 @@ function closeMenu(restoreFocus = false) {
   if (restoreFocus) menu.focus({preventScroll: true});
 }
 
-navigation.querySelectorAll('a').forEach(link => link.addEventListener('click', () => closeMenu()));
+const navLinks = Array.from(navigation.querySelectorAll('a'));
+function markCurrent(hash = window.location.hash || '#inizio') {
+  navLinks.forEach(link => {
+    if (link.getAttribute('href') === hash) link.setAttribute('aria-current', 'location');
+    else link.removeAttribute('aria-current');
+  });
+}
+function focusDestination(hash) {
+  const section = document.getElementById(hash.slice(1));
+  if (!section) return;
+  const heading = section.querySelector('h1,h2') || section;
+  if (!heading.hasAttribute('tabindex')) heading.setAttribute('tabindex','-1');
+  heading.focus({preventScroll:true});
+}
+navLinks.forEach(link => link.addEventListener('click', event => {
+  if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button) return;
+  closeMenu();
+  const hash = link.getAttribute('href');
+  markCurrent(hash);
+  focusDestination(hash);
+}));
+markCurrent();
+window.addEventListener('hashchange', () => markCurrent());
 document.addEventListener('pointerdown', event => {
   if (dropdown.open && !dropdown.contains(event.target)) closeMenu();
 });
@@ -136,6 +159,7 @@ filters.forEach(button => button.addEventListener('click', () => {
   cards.forEach(card => {
     card.hidden = button.dataset.filter !== 'all' && card.dataset.category !== button.dataset.filter;
   });
+  cards.filter(card => !card.hidden).forEach(card => card.classList.add('in'));
   const count = cards.filter(card => !card.hidden).length;
   document.getElementById('filterCount').textContent = `${count} ${count === 1 ? 'progetto' : 'progetti'}`;
 }));
@@ -151,6 +175,7 @@ function showProject(button) {
   const project = projects[button.dataset.project];
   if (!project) return;
   opener = button;
+  contactDestination = false;
   document.getElementById('dialogTitle').textContent = project.title;
   document.getElementById('dialogCategory').textContent = project.category;
   document.getElementById('dialogIntro').textContent = project.intro;
@@ -172,7 +197,12 @@ function showProject(button) {
   demo.rel = 'noopener noreferrer';
   const contact = createElement('a', project.action, 'text-link');
   contact.href = '#contatti';
-  contact.addEventListener('click', () => { selectService(({titina:"web",daale:"commerce","ai-act":"application"})[button.dataset.project]); dialog.close(); });
+  contact.addEventListener('click', event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button) return;
+    selectService(({titina:"web",daale:"commerce","ai-act":"application"})[button.dataset.project]);
+    contactDestination = true;
+    dialog.close();
+  });
   actions.append(demo, contact);
   dialog.showModal();
   dialog.scrollTop = 0;
@@ -190,7 +220,8 @@ dialog.addEventListener('click', event => {
 });
 dialog.addEventListener('close', () => {
   document.body.style.overflow = '';
-  opener?.focus({preventScroll: true});
+  if(contactDestination) { contactDestination = false; focusDestination('#contatti'); }
+  else opener?.focus({preventScroll: true});
 });
 
 const email = 'acogoni06@gmail.com';
@@ -203,7 +234,10 @@ const contactEndpoint = 'https://formsubmit.co/ajax/' + email;
 let sending = false, fallbackText = '';
 function selectService(value) {
   const field = document.getElementById('contactType');
-  if (value && Array.from(field.options).some(option => option.value === value)) field.value = value;
+  if (value && Array.from(field.options).some(option => option.value === value)) {
+    field.value = value;
+    if (!sending) { fallback.hidden = true; fallbackText = ''; showContactStatus(''); }
+  }
 }
 document.querySelectorAll('[data-service]').forEach(link => link.addEventListener('click', () => selectService(link.dataset.service)));
 function readRequest() {
@@ -255,9 +289,9 @@ contactForm.addEventListener('submit',async event=>{
     showContactStatus(unchanged?'Richiesta accettata dal servizio di invio. Grazie per avermi contattato!':'La richiesta precedente è stata accettata. Le nuove modifiche sono ancora nel modulo.','ok');
     if(unchanged)contactForm.reset();fallbackText='';
   } catch {
-    showContactStatus('Non è stato possibile confermare l’invio. I dati sono ancora nel modulo: puoi aprire una bozza email o copiare la richiesta.','error');
+    showContactStatus('Non è stato possibile confermare l’invio. I dati sono ancora nel modulo. Puoi attendere una risposta, riprovare oppure aprire una bozza email.','error');
     showFallback(readRequest());
   } finally {clearTimeout(timeout);sending=false;button.disabled=false;}
 });
-contactForm.addEventListener('input',()=>{if(!sending){fallback.hidden=true;fallbackText='';}});
+contactForm.addEventListener('input',()=>{if(!sending){if(!fallback.hidden)showFallback(readRequest());else fallbackText='';if(contactStatus.dataset.state==='ok')showContactStatus('');}});
 document.getElementById('year').textContent=new Date().getFullYear();
