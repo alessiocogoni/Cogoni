@@ -1,63 +1,36 @@
-/* Portfolio homepage */
-.hero { overflow: hidden; }
-.hero h1, .section h2, .service-card h3 {
-  font-family: Georgia, "Times New Roman", serif;
-  letter-spacing: -.045em;
+/* Homepage composition; colors are supplied by aurora.css. */
+body .topbar { position:relative; inset:auto; display:flex; align-items:center; justify-content:space-between; width:100%; padding:16px clamp(20px,7vw,112px); gap:1rem; }
+.topbar .wordmark { position:static; transform:none; font: bold 1.65rem/1 system-ui,sans-serif; letter-spacing:-.06em; }
+.topbar nav.desktop-links { position:static; display:flex; flex-direction:row; width:auto; gap:clamp(14px,2vw,32px); margin:0; padding:0; background:none; border:0; box-shadow:none; }
+.hero { padding-inline:clamp(20px,7vw,112px); }
+.hero .hero-grid { max-width:1200px; margin:auto; align-items:center; padding-block:clamp(30px,5vw,70px); }
+.hero-copy .hero-specialty { color:inherit; font-weight:650; margin:1rem 0; }
+.hero .hero-art { min-width:0; width:100%; }
+.section { width:100%; max-width:1440px; padding:clamp(48px,7vw,100px) clamp(20px,7vw,112px); }
+#servizi { display:grid; grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr); gap:clamp(24px,5vw,80px); align-items:center; }
+#servizi .section-heading { display:grid; gap:1rem; margin:0; }
+#servizi .service-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
+#servizi .service-card { min-width:0; padding:clamp(18px,2vw,30px); border-radius:12px; }
+#servizi .service-card h3 { font-size:clamp(1.15rem,1.7vw,1.65rem); line-height:1.2; }
+#profilo { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(24px,7vw,100px); align-items:center; }
+.profile-skills h3 { margin:0 0 1rem; }
+.skill-list { display:grid; }
+.skill-list span { padding:.65rem 0; border-bottom:1px solid var(--sky-line); }
+#progetti .section-heading { display:grid; justify-items:center; text-align:center; gap:1rem; }
+#progetti .section-heading > p { max-width:58ch; }
+#progetti .work-toolbar { justify-content:center; flex-wrap:wrap; gap:1rem; }
+@media(min-width:901px) {
+  .topbar .nav-dropdown { display:none; }
+  #progetti .project-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); align-items:start; }
+  #progetti .project { grid-column:auto; min-width:0; }
 }
-.hero h1 { font-size: clamp(4rem, 8vw, 8rem); line-height: .96; }
-.hero-specialty { font-weight: 650; margin: 1.4rem 0 .65rem; }
-.hero .hero-actions .button, .topbar .nav-contact-cta { border-radius: 4px; }
-.identity-art {
-  position: relative; isolation: isolate; display: grid; place-items: center;
-  aspect-ratio: 1; width: min(100%, 28rem); justify-self: center;
+@media(max-width:900px) {
+  .topbar nav.desktop-links { display:none; }
+  .hero .hero-grid, #servizi { grid-template-columns:1fr; }
+  #servizi .section-heading > p { max-width:55ch; }
 }
-.identity-art::before {
-  content: ""; position: absolute; z-index: -1; inset: -7% -45% 0 0;
-  background: var(--sky-accent); transform: rotate(-32deg); border-radius: 50rem 0 0 50rem;
+@media(max-width:640px) {
+  #servizi .service-grid, #profilo { grid-template-columns:1fr; }
+  .hero .hero-grid { gap:16px; }
+  .hero .hero-actions { flex-wrap:wrap; }
 }
-.identity-art span {
-  width: 79%; aspect-ratio: 1; display: flex; align-items: center; justify-content: center;
-  border: 6px solid white; border-radius: 50%; background: #e4eef8;
-  color: #264968; font: bold clamp(5rem, 12vw, 11rem)/1 Georgia, serif; letter-spacing: -.08em;
-}
-.identity-art i { color: var(--sky-accent); font-style: normal; }
-.about .hero-art { position: relative; width: 100%; isolation: isolate; }
-.about .hero-art::before {
-  content: ""; position: absolute; inset: 5% 0 30% 46%;
-  background: radial-gradient(var(--sky-accent) 1px, transparent 1.5px) 0 0 / 8px 8px;
-}
-.about .orbit { display: none; }
-.services .section-heading, .work .section-heading { display: grid; justify-items: center; text-align: center; grid-template-columns: 1fr; gap: .8rem; }
-.services .service-card { border-radius: 5px; }
-.work .project { border-radius: 5px; }
-@media (min-width: 901px) {
-  .project-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); align-items: start; }
-  .project-grid > .project { grid-column: auto; min-width: 0; }
-}
-@media (max-width: 900px) {
-  .hero .hero-grid { grid-template-columns: 1fr; }
-  .identity-art { width: min(65vw, 19rem); margin-block: 1rem; }
-}
-
-body { max-width: 1440px; width: calc(100% - clamp(24px, 7vw, 112px)); margin: clamp(14px, 3vw, 48px) auto; box-shadow: var(--shadow-lg); }
-body .topbar { position: relative; inset: auto; width: 100%; padding: 18px 7%; display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
-.topbar .wordmark { position: static; transform: none; font: bold 1.65rem/1 system-ui,sans-serif; letter-spacing: -.08em; }
-.topbar .wordmark span { padding: .05em .16em; }
-.topbar nav.desktop-links { position: static; display: flex; flex-direction: row; gap: clamp(12px,2vw,32px); margin: 0; width: auto; padding: 0; background: none; border: 0; box-shadow: none; }
-.desktop-links a { font: 600 .85rem/1.4 system-ui,sans-serif; }
-.hero { padding: 0 8%; }
-.hero .hero-grid { max-width: 1150px; margin: auto; padding-block: clamp(36px,5vw,80px); align-items: center; }
-.hero .hero-kicker, .about-copy .eyebrow { padding: .3rem .6rem; width: fit-content; font-size: .75rem; }
-.hero h1 { font-size: clamp(2.8rem,5vw,5.4rem); }
-.hero-copy .hero-specialty { color: inherit; margin: .8rem 0; }
-.hero .hero-assurance, .hero .hero-bottom { display: none; }
-.section { padding-inline: 8%; }
-#profilo { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 8%; align-items: center; padding-block: clamp(36px,6vw,82px); }
-.about .hero-art::after { content: ""; position: absolute; z-index: -1; top: 0; left: -3%; width: 28%; aspect-ratio: 1; border: 10px solid var(--sky-accent); border-radius: 50%; }
-.competence-rings { display:flex; flex-wrap:wrap; justify-content:space-evenly; gap:1rem; padding: 1rem 7% 3rem; }
-.competence-rings span { display:grid; place-items:center; width:clamp(85px,10vw,144px); aspect-ratio:1; text-align:center; padding:.7rem; border:2px solid var(--sky-line); border-top-color:var(--sky-accent); border-right-color:var(--sky-accent); border-radius:50%; font: bold clamp(.83rem,1.3vw,1.15rem)/1.2 Georgia,serif; box-shadow:var(--shadow-sm); }
-#servizi .section-heading, #progetti .section-heading { margin-inline:auto; }
-#servizi .section-heading > p, #progetti .section-heading > p { max-width: 54ch; }
-@media(min-width:901px) { .topbar .nav-dropdown { display:none; } }
-@media(max-width:900px) { .topbar nav.desktop-links { display:none; } body .topbar { padding: 12px 5%; } }
-@media(max-width:700px) { body { width:calc(100% - 16px); margin:8px auto; } #profilo { grid-template-columns:1fr; gap:24px; } .competence-rings { gap:12px; } .hero .hero-grid { gap:30px; } }
