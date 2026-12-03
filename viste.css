@@ -1,0 +1,11 @@
+/* Una vista alla volta: vedi viste.js */
+html[data-vista="home"] main > section:not(#inizio, .stack-overview, #profilo, #social),
+html[data-vista="metodo"] main > section:not(#metodo),
+html[data-vista="servizi"] main > section:not(#servizi, #faq),
+html[data-vista="progetti"] main > section:not(#progetti),
+html[data-vista="contatti"] main > section:not(#contatti) { display: none; }
+
+/* "Chi sono" senza la vetrina dei progetti */
+html[data-vista] #profilo { grid-template-areas: "copy skills"; }
+html[data-vista] #profilo .profile-showcase { display: none; }
+@media (max-width: 760px) { html[data-vista] #profilo { grid-template-areas: "copy" "skills"; } }
