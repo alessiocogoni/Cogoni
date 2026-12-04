@@ -1,5 +1,5 @@
 /* Una vista alla volta: vedi viste.js */
-html[data-vista="home"] main > section:not(#inizio, #social),
+html[data-vista="home"] main > section:not(#inizio, #linguaggi, #social),
 html[data-vista="profilo"] main > section:not(#profilo),
 html[data-vista="linguaggi"] main > section:not(#linguaggi),
 html[data-vista="faq"] main > section:not(#faq),
@@ -17,5 +17,5 @@ html[data-vista] #profilo .profile-showcase { display: none; }
 html[data-vista="home"] footer .footer-social { display:none; }
 
 /* Native links also switch views before scripts load or when scripts are disabled. */
-html:not([data-vista]) main > section:not(#inizio,#social,:target),
-html:not([data-vista]) main:has(> section:target:not(#inizio,#social)) > :is(#inizio,#social) { display:none; }
+html:not([data-vista]) main > section:not(#inizio,#linguaggi,#social,:target),
+html:not([data-vista]) main:has(> section:target:not(#inizio,#social)) > :is(#inizio,#linguaggi,#social):not(:target) { display:none; }

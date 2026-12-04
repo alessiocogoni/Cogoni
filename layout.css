@@ -22,3 +22,15 @@ html[data-vista="home"] body #social .social-card strong {font-size:1rem!importa
 @media (max-width:900px) { html[data-vista="home"] body main > :is(#inizio, #social) { grid-column:1 / -1; } }
 
 @media (min-width:901px) { .topbar nav.desktop-links { gap:clamp(8px,1vw,18px); } }
+
+#linguaggi { grid-column:1/-1; width:min(92%,1120px); margin:auto; padding-block:clamp(28px,5vw,68px); }
+#linguaggi > h2 { margin:0 0 1.3rem; color:var(--light); font:700 clamp(1.6rem,3vw,2.25rem)/1.15 var(--mono); letter-spacing:-.05em; }
+.tech-groups { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr)); gap:14px; }
+.tech-groups article { min-width:0; padding:20px; background:var(--night); border:1px solid var(--stroke); border-radius:14px; }
+.tech-groups h3 { margin:0 0 .85rem; color:var(--light); font:650 1.02rem/1.35 var(--mono); }
+.tech-groups ul { display:flex; flex-wrap:wrap; gap:6px; list-style:none; margin:0; padding:0; }
+.tech-groups li { padding:3px 8px; border:1px solid var(--stroke); border-radius:5px; font:.82rem/1.5 var(--mono); color:var(--cyan); }
+.tech-groups p { color:var(--soft); margin:.85rem 0 0; font-size:.9rem; line-height:1.55; }
+.tech-stack .code-panel { margin-top:1rem; }
+html[data-vista="home"] .tech-stack .code-panel,
+html:not([data-vista]) .tech-stack:not(:target) .code-panel { display:none; }

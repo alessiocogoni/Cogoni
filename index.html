@@ -35,10 +35,10 @@
 <link rel="stylesheet" href="aurora.css?v=portfolio-professionale">
 <link rel="stylesheet" href="portfolio-verde.css?v=4">
 <link rel="stylesheet" href="portfolio-neon.css?v=6">
-<link rel="stylesheet" href="viste.css?v=4">
+<link rel="stylesheet" href="viste.css?v=5">
 <link rel="stylesheet" href="grafica.css?v=1">
 <link rel="stylesheet" href="interazioni.css?v=2">
-<link rel="stylesheet" href="layout.css?v=2">
+<link rel="stylesheet" href="layout.css?v=3">
 <script src="interazioni.js?v=1" defer></script>
 <script src="viste.js?v=4"></script>
 </head>
@@ -78,12 +78,29 @@
     </div>
   </div>
 </section>
-<section class="stack-overview" id="linguaggi" aria-label="Linguaggi e tecnologie">
-  <div class="stack-tiles">
-    <div><i aria-hidden="true">&lt;/&gt;</i><strong>HTML &amp; CSS</strong><small>Struttura e stile</small></div>
-    <div><i aria-hidden="true">{ }</i><strong>JavaScript</strong><small>Interfacce interattive</small></div>
-    <div><i aria-hidden="true">&gt;&gt;&gt;</i><strong>Python</strong><small>Logica e simulazioni</small></div>
-    <div><i aria-hidden="true">▤</i><strong>SQL</strong><small>Gestione dei dati</small></div>
+<section id="linguaggi" class="tech-stack" aria-labelledby="titolo-linguaggi">
+  <h2 id="titolo-linguaggi">Linguaggi e tecnologie</h2>
+  <div class="tech-groups">
+    <article>
+      <h3>Programmazione e dati</h3>
+      <ul><li>JavaScript</li><li>Python</li><li>SQL</li></ul>
+      <p>Interfacce interattive, simulazioni e interrogazioni del database.</p>
+    </article>
+    <article>
+      <h3>Interfaccia e grafica</h3>
+      <ul><li>HTML</li><li>CSS</li><li>SVG</li><li>Font Awesome</li></ul>
+      <p>Struttura delle pagine, layout responsive, grafica vettoriale e icone.</p>
+    </article>
+    <article>
+      <h3>Framework front-end</h3>
+      <ul><li>Tailwind CSS</li><li>Alpine.js</li></ul>
+      <p>Stili e interazioni per il negozio online Outlet DAALE.</p>
+    </article>
+    <article>
+      <h3>Backend e test</h3>
+      <ul><li>Node.js</li><li>SQLite</li><li>Playwright Test</li></ul>
+      <p>Server, database e test automatici nel browser per AI ACT.</p>
+    </article>
   </div>
   <div class="code-panel"><h2>alessio.js</h2><pre><code><span class="syntax-keyword">const</span> alessio = {
   nome: <span>"Alessio Cogoni"</span>,

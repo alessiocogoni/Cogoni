@@ -160,7 +160,11 @@ test("all three native selects retain their default blank option and explanatory
   }
 });
 
-test("views: home shows only intro and social; links switch the visible view",()=>{
+test("views: home includes intro, technology stack and social; links switch the visible view",()=>{
+  const viewStyles=fs.readFileSync(path.join(root,"viste.css"),"utf8");
+  assert.match(viewStyles,/html\[data-vista="home"\] main > section:not\(#inizio, #linguaggi, #social\)/);
+  assert.ok(html.indexOf('id="inizio"') < html.indexOf('id="linguaggi"'));
+  assert.ok(html.indexOf('id="linguaggi"') < html.indexOf('id="social"'));
   const script=fs.readFileSync(path.join(root,"viste.js"),"utf8");
   const events={},root_={dataset:{}},location={hash:""};
   const doc={documentElement:root_,getElementById:()=>null,addEventListener(k,fn){events[k]=fn}};
