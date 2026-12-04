@@ -9,3 +9,6 @@ html[data-vista="contatti"] main > section:not(#contatti) { display: none; }
 html[data-vista] #profilo { grid-template-areas: "copy skills"; }
 html[data-vista] #profilo .profile-showcase { display: none; }
 @media (max-width: 760px) { html[data-vista] #profilo { grid-template-areas: "copy" "skills"; } }
+
+/* In home i social ci sono gia: niente doppioni nel pie di pagina */
+html[data-vista="home"] footer .footer-social { display:none; }

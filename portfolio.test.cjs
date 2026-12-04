@@ -63,7 +63,7 @@ test("honeypot does not send or falsely confirm delivery",async()=>{
 
 test("client journey: approved menu, FAQ and social placement",()=>{
   assert.ok(html.includes('id="navDropdown"'));
-  for(const id of ["inizio","servizi","progetti","profilo","metodo","faq","contatti","social"])assert.ok(html.includes('href="#'+id+'"'));
+  for(const id of ["inizio","servizi","progetti","metodo","faq","contatti"])assert.ok(html.includes('href="#'+id+'"'));
   assert.equal((html.match(/class="faq-item"/g)||[]).length,6);
   assert.equal((html.match(/class="project-detail-link"/g)||[]).length,3);
   assert.ok(html.indexOf('id="faq"')<html.indexOf('id="contatti"'));

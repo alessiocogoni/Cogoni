@@ -19,6 +19,15 @@
   function mostra(hash) {
     const id = hash.slice(1);
     root.dataset.vista = Object.hasOwn(viste, id) ? viste[id] : 'home';
+    evidenzia(hash || '#inizio');
+  }
+
+  // Segna nel menu la voce della pagina aperta.
+  function evidenzia(hash) {
+    document.querySelectorAll?.('.desktop-links a').forEach(link => {
+      if (link.getAttribute('href') === hash) link.setAttribute('aria-current', 'page');
+      else link.removeAttribute('aria-current');
+    });
   }
 
   function posiziona() {
@@ -42,5 +51,8 @@
 
   // Pulsanti avanti/indietro del browser.
   window.addEventListener('hashchange', () => { mostra(location.hash); posiziona(); });
-  document.addEventListener('DOMContentLoaded', () => { if (location.hash) posiziona(); });
+  document.addEventListener('DOMContentLoaded', () => {
+    evidenzia(location.hash || '#inizio'); // il menu ora esiste
+    if (location.hash) posiziona();
+  });
 })();

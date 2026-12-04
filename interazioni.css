@@ -1,0 +1,45 @@
+/* Pulsanti: riflesso al passaggio, freccia che si muove, onda al clic */
+body :is(.neon-actions a, .button, .nav-contact-cta, .filter, .project-detail-link, .project-direct, .about .text-link) { position:relative; overflow:hidden; isolation:isolate; }
+body :is(.neon-actions a, .button, .nav-contact-cta, .filter, .project-detail-link, .project-direct, .about .text-link)::before {
+  content:""; position:absolute; inset:0; z-index:-1; pointer-events:none;
+  background:linear-gradient(110deg,transparent 30%,#ffffff33 50%,transparent 70%); transform:translateX(-110%); transition:transform .55s ease;
+}
+body :is(.neon-actions a, .button, .nav-contact-cta, .filter, .project-detail-link, .project-direct, .about .text-link):is(:hover,:focus-visible)::before { transform:translateX(110%); }
+body :is(.nav-contact-cta, .button, .project-direct) :is(svg, span[aria-hidden]) { transition:transform .25s; }
+body :is(.nav-contact-cta, .button, .project-direct):hover :is(svg, span[aria-hidden]) { transform:translate(3px,-3px); }
+body :is(.nav-contact-cta, .neon-primary) { border-radius:999px !important; box-shadow:0 0 0 0 #8f6cf066; }
+body .neon-actions a { border-radius:999px !important; padding-inline:28px; }
+.onda { position:absolute; width:14px; height:14px; margin:-7px 0 0 -7px; border-radius:50%; background:#ffffff66; pointer-events:none; animation:onda .65s ease-out forwards; }
+@keyframes onda { to { transform:scale(22); opacity:0; } }
+
+/* Menu in alto */
+.topbar .desktop-links a { border-radius:999px; transition:background-color .2s; }
+body .topbar .desktop-links a:hover { background:var(--tint); }
+
+/* Tecnologie cliccabili */
+.stack-tiles > div { cursor:pointer; }
+body main .stack-tiles > div[aria-pressed="true"] { border-color:var(--cyan); background:var(--tint); }
+.code-panel code span { border-radius:4px; transition:background-color .25s, color .25s; }
+.code-panel code span.accesa { background:var(--accent); color:#fff; }
+
+/* Luce che segue il mouse */
+.con-luce { background-image:radial-gradient(220px circle at var(--x,-300px) var(--y,-300px), #8f6cf02e, transparent 70%) !important; }
+
+/* Comparsa di schede e viste */
+.entrata { animation:entrata .55s var(--ritardo,0ms) ease-out backwards; }
+@keyframes entrata { from { opacity:0; translate:0 22px; } }
+
+/* Sigillo: scritta che ruota lentamente */
+.identity-seal { transition:transform .2s ease-out; }
+.identity-seal svg { animation:gira 28s linear infinite; }
+@keyframes gira { to { transform:rotate(360deg); } }
+
+/* Cursore lampeggiante nel titolo */
+.neon-intro h1 span::after { content:"_"; color:var(--cyan); animation:lampeggia 1.1s steps(1) infinite; }
+@keyframes lampeggia { 50% { opacity:0; } }
+
+@media (prefers-reduced-motion:reduce) {
+  .identity-seal svg, .neon-intro h1 span::after, .entrata, .onda { animation:none; }
+  body a::before, body button::before { display:none; }
+}
+body .topbar a.nav-contact-cta { border-radius:999px !important; }
