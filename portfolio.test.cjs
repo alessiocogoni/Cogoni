@@ -175,12 +175,12 @@ test("views: home includes intro, technology stack and social; links switch the 
   location.hash="#progetti";events.hashchange();assert.equal(root_.dataset.vista,"progetti");
 });
 
-test("technology stack: every entry has a local logo image",()=>{
+test("technology stack: every entry is a local logo with an accessible name",()=>{
   const block=html.slice(html.indexOf('class="tech-groups"'),html.indexOf('class="code-panel"'));
   const items=[...block.matchAll(/<li>(.*?)<\/li>/g)].map(m=>m[1]);
   assert.ok(items.length>0);
   for(const item of items){
-    const logo=item.match(/^<img src="(img\/loghi\/[a-z]+\.svg)" alt="" width="64" height="64">/);
+    const logo=item.match(/^<img src="(img\/loghi\/[a-z]+\.svg)" alt="([^"]+)" title="\2" width="56" height="56">$/);
     assert.ok(logo,item);
     assert.ok(fs.existsSync(path.join(root,logo[1])),logo[1]);
   }
