@@ -167,6 +167,6 @@ test("views: home shows only intro and social; links switch the visible view",()
   new Function("document","window","location","setTimeout",script)(doc,{addEventListener(k,fn){events[k]=fn},scrollTo(){}},location,()=>{});
   assert.equal(root_.dataset.vista,"home");
   const click=href=>events.click({target:{closest:()=>({getAttribute:()=>href})}});
-  for(const [href,vista] of [["#profilo","home"],["#metodo","metodo"],["#servizi","servizi"],["#faq","servizi"],["#progetti","progetti"],["#contatti","contatti"],["#social","home"]]){click(href);assert.equal(root_.dataset.vista,vista,href);}
+  for(const [href,vista] of [["#profilo","profilo"],["#linguaggi","linguaggi"],["#metodo","metodo"],["#servizi","servizi"],["#faq","faq"],["#progetti","progetti"],["#contatti","contatti"],["#social","home"]]){click(href);assert.equal(root_.dataset.vista,vista,href);}
   location.hash="#progetti";events.hashchange();assert.equal(root_.dataset.vista,"progetti");
 });

@@ -5,23 +5,20 @@ html[data-vista="home"] body main>#inizio {grid-column:1/-1}
 html[data-vista="home"] body .neon-hero-inner {padding:0!important;min-height:0!important;width:100%!important}
 html[data-vista="home"] body .identity-seal {width:240px!important;height:240px!important}
 html[data-vista="home"] body .seal-terminal strong {font-size:3.4rem!important}
-html[data-vista="home"] body main>.stack-overview {grid-column:1/-1;display:grid!important;grid-template-columns:1fr 1fr!important;gap:16px;border:0;background:none!important;padding:0!important}
-html[data-vista="home"] body main>#profilo {grid-column:1/6;display:block!important}
-html[data-vista="home"] body #profilo>* {margin-bottom:18px}
-html[data-vista="home"] body main>#social {grid-column:6/-1}
+html[data-vista="home"] body main>#social {grid-column:1/-1}
 html[data-vista="home"] body #social .section-heading {display:block;margin-bottom:18px}
 html[data-vista="home"] body #social .section-heading h2 {font-size:2rem!important}
-html[data-vista="home"] body #social .social-grid {grid-template-columns:1fr 1fr!important;gap:12px}
+html[data-vista="home"] body #social .social-grid {grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))!important;gap:12px}
 html[data-vista="home"] body #social .social-card {min-height:0!important;padding:18px!important}
 html[data-vista="home"] body #social .social-card strong {font-size:1rem!important;margin:14px 0!important;overflow-wrap:anywhere}
 @media (max-width:900px) {
   html[data-vista="home"] body main { padding:12px; gap:12px; }
   html[data-vista="home"] body main > section { grid-column:1 / -1; min-width:0; padding:20px !important; }
-  html[data-vista="home"] body main > .stack-overview { grid-template-columns:minmax(0,1fr) !important; padding:0 !important; }
-  html[data-vista="home"] body main .code-panel { min-width:0; overflow-x:auto; }
 }
 @media (max-width:480px) {
   html[data-vista="home"] body main #social .social-grid { grid-template-columns:1fr !important; }
   html[data-vista="home"] body main .identity-seal { width:190px !important; height:190px !important; margin-inline:auto; }
 }
-@media (max-width:900px) { html[data-vista="home"] body main > :is(#inizio, #profilo, #social) { grid-column:1 / -1; } }
+@media (max-width:900px) { html[data-vista="home"] body main > :is(#inizio, #social) { grid-column:1 / -1; } }
+
+@media (min-width:901px) { .topbar nav.desktop-links { gap:clamp(8px,1vw,18px); } }

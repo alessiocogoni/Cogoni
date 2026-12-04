@@ -1,6 +1,6 @@
 /*
  * Mostra una "vista" alla volta in base al link cliccato.
- * La home contiene solo presentazione, tecnologie, chi sono e social.
+ * La home contiene solo presentazione e social.
  * Senza JavaScript la pagina resta tutta visibile.
  */
 (function () {
@@ -9,8 +9,8 @@
   // id di destinazione -> vista che lo contiene
   const viste = {
     inizio: 'home', social: 'home',
-    profilo: 'home', metodo: 'metodo',
-    servizi: 'servizi', faq: 'servizi',
+    profilo: 'profilo', linguaggi: 'linguaggi', metodo: 'metodo',
+    servizi: 'servizi', faq: 'faq',
     progetti: 'progetti',
     contatti: 'contatti'
   };
@@ -33,7 +33,7 @@
   function posiziona() {
     // Solo le sezioni secondarie scorrono; le altre viste partono dall'alto.
     const id = location.hash.slice(1);
-    const target = ['profilo', 'faq', 'social'].includes(id) && document.getElementById(id);
+    const target = id === 'social' && document.getElementById(id);
     if (target) target.scrollIntoView({behavior: 'instant'});
     else window.scrollTo({top: 0, behavior: 'instant'});
   }
