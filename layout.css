@@ -44,3 +44,37 @@ html[data-vista="home"] body #social .social-card strong {font-size:1rem!importa
 .tech-stack .code-panel { margin-top:1rem; }
 html[data-vista="home"] .tech-stack .code-panel,
 html:not([data-vista]) .tech-stack:not(:target) .code-panel { display:none; }
+
+/* Computer: chi sono alto a sinistra, linguaggi e social a destra */
+@media (min-width:1000px) {
+  html[data-vista="home"] body main { max-width:1320px; grid-template-columns:minmax(0,5fr) minmax(0,8fr); }
+  html[data-vista="home"] body main > :is(#inizio,#linguaggi,#social) { min-width:0; padding:20px 22px !important; }
+  html[data-vista="home"] body main > #inizio { grid-column:1; grid-row:1 / span 2; display:flex; flex-direction:column; justify-content:center; text-align:center; }
+  html[data-vista="home"] body main > #linguaggi { grid-column:2; grid-row:1; }
+  html[data-vista="home"] body main > #social { grid-column:2; grid-row:2; }
+
+  html[data-vista="home"] body main .neon-hero-inner { display:flex !important; flex-direction:column-reverse; align-items:center; justify-content:center; gap:30px; margin:0; }
+  html[data-vista="home"] body main .identity-seal { width:230px !important; height:230px !important; }
+  html[data-vista="home"] body main .seal-terminal strong { font-size:3.3rem !important; }
+  html[data-vista="home"] body main .neon-intro h1 { font-size:clamp(1.8rem,2.9vw,2.5rem); }
+  html[data-vista="home"] body main .neon-intro h1 span { margin-inline:auto; }
+  html[data-vista="home"] body main .neon-intro p { margin:18px auto 0; max-width:38ch; font-size:.98rem; }
+
+  html[data-vista="home"] body main > #linguaggi > h2,
+  html[data-vista="home"] body main > #social .section-heading h2 { font-size:1.45rem !important; line-height:1.2; margin:0 0 12px; }
+
+  html[data-vista="home"] body main .tech-groups h3 { margin-bottom:10px; padding-bottom:8px; }
+  html[data-vista="home"] body main .tech-groups li { height:86px; }
+  html[data-vista="home"] body main .tech-groups li img { width:min(48px,62%); }
+  html[data-vista="home"] body main .tech-groups p { margin-top:8px; font-size:.8rem; line-height:1.45; }
+
+  html[data-vista="home"] body main > #social .section-heading { display:flex; justify-content:space-between; align-items:flex-end; gap:20px; margin-bottom:12px; }
+  html[data-vista="home"] body main > #social .section-heading h2 { margin:0; }
+  html[data-vista="home"] body main > #social .section-heading > p { margin:0; font-size:.8rem; line-height:1.5; text-align:right; }
+  html[data-vista="home"] body main > #social .social-grid { grid-template-columns:repeat(2,minmax(0,1fr)) !important; gap:10px; }
+  html[data-vista="home"] body main > #social .social-card { display:grid; grid-template-columns:minmax(0,1fr) auto; align-content:center; column-gap:12px; padding:8px 16px !important; }
+  html[data-vista="home"] body main > #social .social-card .social-platform { grid-column:1; }
+  html[data-vista="home"] body main > #social .social-card strong { grid-column:1; margin:5px 0 0 !important; }
+  html[data-vista="home"] body main > #social .social-card .social-action { grid-column:2; grid-row:1 / span 2; align-self:center; margin:0; padding:0; border:0; font-size:0; }
+  html[data-vista="home"] body main > #social .social-card .social-action span { font-size:1.25rem; }
+}
