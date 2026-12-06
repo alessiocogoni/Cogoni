@@ -1,21 +1,14 @@
 /* Una vista alla volta: vedi viste.js */
 html[data-vista="home"] main > section:not(#inizio, #linguaggi, #social),
-html[data-vista="profilo"] main > section:not(#profilo),
-html[data-vista="linguaggi"] main > section:not(#linguaggi),
 html[data-vista="faq"] main > section:not(#faq),
 html[data-vista="metodo"] main > section:not(#metodo),
 html[data-vista="servizi"] main > section:not(#servizi),
 html[data-vista="progetti"] main > section:not(#progetti),
 html[data-vista="contatti"] main > section:not(#contatti) { display: none; }
 
-/* "Chi sono" senza la vetrina dei progetti */
-html[data-vista] #profilo { grid-template-areas: "copy skills"; }
-html[data-vista] #profilo .profile-showcase { display: none; }
-@media (max-width: 760px) { html[data-vista] #profilo { grid-template-areas: "copy" "skills"; } }
-
 /* In home i social ci sono gia: niente doppioni nel pie di pagina */
 html[data-vista="home"] footer .footer-social { display:none; }
 
 /* Native links also switch views before scripts load or when scripts are disabled. */
 html:not([data-vista]) main > section:not(#inizio,#linguaggi,#social,:target),
-html:not([data-vista]) main:has(> section:target:not(#inizio,#social)) > :is(#inizio,#linguaggi,#social):not(:target) { display:none; }
+html:not([data-vista]) main:has(> section:target:not(#inizio,#linguaggi,#social)) > :is(#inizio,#linguaggi,#social):not(:target) { display:none; }

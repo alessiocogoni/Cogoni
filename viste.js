@@ -9,7 +9,7 @@
   // id di destinazione -> vista che lo contiene
   const viste = {
     inizio: 'home', social: 'home',
-    profilo: 'profilo', linguaggi: 'linguaggi', metodo: 'metodo',
+    profilo: 'home', linguaggi: 'home', metodo: 'metodo',
     servizi: 'servizi', faq: 'faq',
     progetti: 'progetti',
     contatti: 'contatti'
@@ -25,7 +25,7 @@
   // Segna nel menu la voce della pagina aperta.
   function evidenzia(hash) {
     document.querySelectorAll?.('.desktop-links a').forEach(link => {
-      if (link.getAttribute('href') === hash) link.setAttribute('aria-current', 'page');
+      if (link.getAttribute('href') === (root.dataset.vista === 'home' ? '#inizio' : hash)) link.setAttribute('aria-current', 'page');
       else link.removeAttribute('aria-current');
     });
   }
@@ -33,7 +33,7 @@
   function posiziona() {
     // Solo le sezioni secondarie scorrono; le altre viste partono dall'alto.
     const id = location.hash.slice(1);
-    const target = id === 'social' && document.getElementById(id);
+    const target = (id === 'linguaggi' || id === 'social') && document.getElementById(id);
     if (target) target.scrollIntoView({behavior: 'instant'});
     else window.scrollTo({top: 0, behavior: 'instant'});
   }
