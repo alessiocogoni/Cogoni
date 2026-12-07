@@ -168,3 +168,72 @@ html[data-vista="home"] body main #inizio .seal-terminal strong {font-size:29px 
 .home-bio .text-link::after {content:"→";}
 @media(min-width:701px) { html[data-vista="home"] body main > :is(#linguaggi,#social) {align-self:stretch;aspect-ratio:auto;} }
 @media(max-width:560px) { html[data-vista="home"] body main #inizio .identity-seal {width:65px !important;height:65px !important;} }
+
+
+/* Dettagli facoltativi del modulo contatti */
+.contact-optional.contact-wide {
+  padding: clamp(16px, 3vw, 24px);
+  border: 1px solid #493c63;
+  border-radius: 16px;
+  background: linear-gradient(145deg, #211932, #130f20 75%);
+}
+
+.contact-optional > summary {
+  color: #f5efff;
+  cursor: pointer;
+}
+
+.contact-optional > summary::marker {
+  color: #b69af7;
+}
+
+.contact-optional .contact-optional-fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 18px;
+}
+
+.contact-optional-fields > div {
+  min-width: 0;
+  padding-top: 16px;
+  border-top: 1px solid #40354f;
+}
+
+.contact-optional-fields .rich-select-trigger,
+.contact-optional-fields input {
+  width: 100%;
+  min-height: 48px;
+  border-radius: 10px;
+}
+
+.contact-optional-fields .rich-select-description {
+  display: block;
+  white-space: normal;
+  overflow: visible;
+  overflow-wrap: anywhere;
+  -webkit-line-clamp: unset;
+}
+
+.contact-optional-fields :is(input, button):focus-visible,
+.contact-optional > summary:focus-visible {
+  outline: 2px solid #be9fff;
+  outline-offset: 3px;
+}
+
+#contactForm .contact-optional,
+#contactForm .contact-optional :is(input, select, button),
+:is(#contactBudgetOptions, #contactTimingOptions) .rich-select-option {
+  font-family: inherit;
+  color: var(--light);
+}
+
+#contactForm .contact-optional input {
+  color-scheme: dark;
+  background-color: var(--night);
+  caret-color: var(--light);
+}
+
+#contactForm .contact-optional input:is(:autofill, :-webkit-autofill) {
+  box-shadow: inset 0 0 0 1000px var(--night);
+  -webkit-text-fill-color: var(--light);
+}
