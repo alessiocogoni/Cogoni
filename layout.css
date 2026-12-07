@@ -237,3 +237,42 @@ html[data-vista="home"] body main #inizio .seal-terminal strong {font-size:29px 
   box-shadow: inset 0 0 0 1000px var(--night);
   -webkit-text-fill-color: var(--light);
 }
+
+/* Servizi */
+#servizi .service-card {
+  padding: clamp(20px, 3vw, 32px);
+  background: linear-gradient(135deg, var(--panel), var(--night));
+}
+#servizi .service-top {
+  justify-content: flex-start;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+#servizi .service-icon { flex: 0 0 auto; }
+#servizi .service-top h3 { margin: 0; }
+#servizi .service-card p {
+  margin: 0 0 18px;
+  color: var(--soft);
+  font-size: 1rem;
+}
+#servizi .service-features {
+  gap: 6px;
+  padding-top: 16px;
+  border-top: 1px solid var(--stroke);
+  font-size: .9rem;
+}
+#servizi .service-link {
+  align-self: flex-start;
+  padding: 10px 16px;
+  border: 1px solid var(--stroke);
+  border-radius: 10px;
+  background: var(--tint);
+  color: var(--light);
+}
+#servizi .service-link:is(:hover, :focus-visible) {
+  border-color: var(--cyan);
+}
+@media (max-width: 700px) {
+  #servizi .service-grid { grid-template-columns: minmax(0, 1fr); }
+}
