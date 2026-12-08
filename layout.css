@@ -239,40 +239,50 @@ html[data-vista="home"] body main #inizio .seal-terminal strong {font-size:29px 
 }
 
 /* Servizi */
-#servizi .service-card {
-  padding: clamp(20px, 3vw, 32px);
-  background: linear-gradient(135deg, var(--panel), var(--night));
+html[data-vista="servizi"] body main > #servizi {
+  display: block;
+  width: min(1120px, 92%);
+  margin-inline: auto;
+  padding: clamp(32px, 6vw, 80px) 0;
 }
-#servizi .service-top {
-  justify-content: flex-start;
+#servizi > h2 { margin: 0 0 24px; }
+#servizi .service-row {
+  margin-bottom: 10px;
+  border: 1px solid var(--stroke);
+  border-radius: 12px;
+  background: var(--panel);
+}
+.service-row summary {
+  display: flex;
   align-items: center;
   gap: 14px;
-  margin-bottom: 16px;
+  list-style: none;
+  padding: 18px clamp(16px, 3vw, 28px);
+  cursor: pointer;
+  font-size: clamp(1.05rem, 2vw, 1.35rem);
 }
-#servizi .service-icon { flex: 0 0 auto; }
-#servizi .service-top h3 { margin: 0; }
-#servizi .service-card p {
-  margin: 0 0 18px;
-  color: var(--soft);
-  font-size: 1rem;
+.service-row summary::-webkit-details-marker { display: none; }
+.service-row summary svg { width: 24px; height: 24px; flex: none; color: var(--cyan); }
+.service-toggle { margin-left: auto; color: var(--cyan); }
+.service-toggle::after { content: "+"; }
+.service-row[open] .service-toggle::after { content: "−"; }
+#servizi .service-row[open] { border-color: var(--cyan); }
+.service-row[open] summary { background: var(--tint); border-radius: 11px 11px 0 0; }
+.service-body {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 18px clamp(16px, 3vw, 28px);
 }
-#servizi .service-features {
-  gap: 6px;
-  padding-top: 16px;
-  border-top: 1px solid var(--stroke);
-  font-size: .9rem;
-}
+#servizi .service-features { margin: 0; color: var(--soft); font-size: .95rem; }
 #servizi .service-link {
-  align-self: flex-start;
-  padding: 10px 16px;
-  border: 1px solid var(--stroke);
-  border-radius: 10px;
-  background: var(--tint);
-  color: var(--light);
+  margin: 0;
+  padding: 11px 16px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--accent);
+  color: #fff;
 }
-#servizi .service-link:is(:hover, :focus-visible) {
-  border-color: var(--cyan);
-}
-@media (max-width: 700px) {
-  #servizi .service-grid { grid-template-columns: minmax(0, 1fr); }
-}
+.service-row :is(summary, a):focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }
