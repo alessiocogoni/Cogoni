@@ -12,3 +12,5 @@ html[data-vista="home"] footer .footer-social { display:none; }
 /* Native links also switch views before scripts load or when scripts are disabled. */
 html:not([data-vista]) main > section:not(#inizio,#linguaggi,#social,:target),
 html:not([data-vista]) main:has(> section:target:not(#inizio,#linguaggi,#social)) > :is(#inizio,#linguaggi,#social):not(:target) { display:none; }
+
+html[data-vista="home"] footer .footer-social{display:flex}

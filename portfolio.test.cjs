@@ -175,13 +175,7 @@ test("views: home includes intro, technology stack and social; links switch the 
   location.hash="#progetti";events.hashchange();assert.equal(root_.dataset.vista,"progetti");
 });
 
-test("technology stack: every entry is a local logo with an accessible name",()=>{
-  const block=html.match(/<ul class="language-list">([\s\S]*?)<\/ul>/)[1];
-  const items=[...block.matchAll(/<li>(.*?)<\/li>/g)].map(m=>m[1]);
-  assert.ok(items.length>0);
-  for(const item of items){
-    const logo=item.match(/^<img src="(img\/loghi\/[a-z]+\.svg)" alt="" width="56" height="56"><span>([^<]+)<\/span>$/);
-    assert.ok(logo,item);
-    assert.ok(fs.existsSync(path.join(root,logo[1])),logo[1]);
-  }
+test("home: four benefits and featured projects with working local links",()=>{
+  assert.equal((html.match(/<div><span>0[1-4]<\/span><h3>/g)||[]).length,4);
+  for(const local of ["progetti/sotto-la-torre/index.html","progetti/titina/index.html","chiaro.css"])assert.ok(fs.existsSync(path.join(root,local)),local);
 });
