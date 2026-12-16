@@ -1,0 +1,20 @@
+
+.hero-pitch{max-width:620px;margin:20px 0 26px;font-size:clamp(17px,1.6vw,21px);line-height:1.6;color:#cfc6e6}
+.hero-pitch strong{color:#f5f1ff}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px}
+.home-bio.chi-sono{display:grid;grid-template-columns:220px minmax(0,1fr);gap:40px;align-items:center;max-width:980px;margin-inline:auto;text-align:left}
+.chi-foto{position:relative;width:220px;aspect-ratio:1;border-radius:28px;overflow:hidden;display:grid;place-items:center;background:linear-gradient(145deg,#6d48c9,#251743);border:1px solid #4a3878}
+.chi-foto span{font:700 64px/1 ui-monospace,monospace;color:#e9dfff}
+.chi-foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.chi-testo h2{margin:0 0 14px;font-size:clamp(28px,3vw,40px)}
+.chi-testo em{font-style:normal;color:#b39dff}
+.chi-testo p{margin:0 0 14px;max-width:none;text-align:left}
+#progetti .shot-cover img{width:100%;height:100%;object-fit:cover;object-position:top left}
+@media(min-width:761px){#progetti .project-grid{grid-template-columns:repeat(2,minmax(0,1fr)) !important;max-width:1000px;margin-inline:auto}}
+@media(max-width:700px){.home-bio.chi-sono{grid-template-columns:minmax(0,1fr);gap:24px}.chi-foto{width:160px;margin:auto}.hero-cta .button{width:100%;justify-content:center}}
+.hero-cta{margin-bottom:4px}
+.hero-pitch{margin-bottom:20px}
+@media(min-width:701px){.home-bio.chi-sono{grid-template-columns:130px minmax(0,1fr);gap:26px;align-items:start}.chi-foto{width:130px;border-radius:22px}.chi-foto span{font-size:40px}}
+#progetti .shot-cover{position:relative}
+#progetti .shot-cover .cover-label{z-index:2;left:12px;top:auto;bottom:12px;right:auto;padding:7px 10px;border-radius:8px;background:#100b20e0;color:#fff}
+@media(min-width:701px){.home-bio.chi-sono{grid-template-columns:130px minmax(0,1fr) !important;column-gap:26px !important}}

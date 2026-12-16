@@ -30,10 +30,10 @@ function fixture(fetchImpl) {
   return {nodes,api,links,clipboard,submit:()=>nodes.contactForm.events.submit({preventDefault(){}})};
 }
 const response=(data,ok=true)=>({ok,json:async()=>data});
-test("HTML IDs unique; every JavaScript ID exists; 3 project cards and 4 services",()=>{
+test("HTML IDs unique; every JavaScript ID exists; 4 project cards and 4 services",()=>{
   const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);assert.equal(ids.length,new Set(ids).size);
   for(const m of source.matchAll(/getElementById\('([^']+)'\)/g))assert.ok(ids.includes(m[1]),m[1]);
-  assert.equal((html.match(/<article class="project" data-category=/g)||[]).length,3);
+  assert.equal((html.match(/<article class="project" data-category=/g)||[]).length,4);
   assert.equal((html.match(/class="service-card"/g)||[]).length,4);
   for(const m of html.matchAll(/href="#([^"]+)"/g))assert.ok(ids.includes(m[1]),m[1]);
   for(const local of ["privacy.html","progetti/titina/index.html","progetti/daale/index.html"])assert.ok(fs.existsSync(path.join(root,local)));
@@ -65,7 +65,7 @@ test("client journey: approved menu, FAQ and social placement",()=>{
   assert.ok(html.includes('id="navDropdown"'));
   for(const id of ["inizio","servizi","progetti","metodo","faq","contatti"])assert.ok(html.includes('href="#'+id+'"'));
   assert.equal((html.match(/class="faq-item"/g)||[]).length,6);
-  assert.equal((html.match(/class="project-detail-link"/g)||[]).length,3);
+  assert.equal((html.match(/class="project-detail-link"/g)||[]).length,4);
   assert.ok(html.indexOf('id="faq"')<html.indexOf('id="contatti"'));
   assert.ok(html.indexOf('id="contatti"')<html.indexOf('id="social"'));
   const serviceValues=[...html.matchAll(/data-service="([^"]+)"/g)].map(m=>m[1]);

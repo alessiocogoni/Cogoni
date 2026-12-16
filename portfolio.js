@@ -95,6 +95,20 @@ const projects = {
     "demo": "https://alessiocogoni.github.io/ai-act/",
     "demoLabel": "Accedi alla piattaforma AI ACT",
     "action": "Parliamo della tua applicazione gestionale"
+  },
+  "sotto-la-torre": {
+    "title": "Sotto la Torre",
+    "category": "04 / RISTORAZIONE",
+    "intro": "Il sito vetrina di un ristorante e pizzeria, con un’identità visiva ispirata alla tradizione sarda.",
+    "sections": [
+      ["L’obiettivo", "Presentare il locale e la sua cucina e rendere facile consultare il menu, trovare il ristorante e contattarlo."],
+      ["Il progetto", ["Galleria fotografica del locale e dei piatti.", "Menu con pizze e bevande.", "Mappa, contatti e collegamenti ai social.", "Layout adattato a computer e smartphone."]],
+      ["Tecnologie", "React, Vite, JavaScript e CSS."],
+      ["Apri il progetto", "Apri la demo per navigare il sito."]
+    ],
+    "demo": "progetti/sotto-la-torre/index.html",
+    "demoLabel": "Apri la demo di Sotto la Torre",
+    "action": "Parliamo di un sito per il tuo locale"
   }
 };
 
@@ -199,7 +213,7 @@ function showProject(button) {
   contact.href = '#contatti';
   contact.addEventListener('click', event => {
     if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button) return;
-    selectService(({titina:"web",daale:"commerce","ai-act":"application"})[button.dataset.project]);
+    selectService(({titina:"web",daale:"commerce","ai-act":"application","sotto-la-torre":"web"})[button.dataset.project]);
     contactDestination = true;
     dialog.close();
   });
@@ -256,7 +270,7 @@ function validateRequest(v) {
   return '';
 }
 function makePayload(v) {
-  return {name:v.name,email:v.email,'Azienda':v.company||'Non indicata','Tipo di richiesta':v.type,'Budget indicativo':v.budget||'Non indicato','Tempistiche':v.timing||'Non indicate','Messaggio':v.message,'Informativa privacy':'Presa visione',_subject:'Richiesta di progetto - '+v.type,_template:'box',_captcha:'false',_url:'https://alessiocogoni.github.io/Cogoni/'};
+  return {name:v.name,email:v.email,'Azienda':v.company||'Non indicata','Tipo di richiesta':v.type,'Budget indicativo':v.budget||'Non indicato','Tempistiche':v.timing||'Non indicate','Messaggio':v.message,'Informativa privacy':'Presa visione',_subject:'Richiesta di progetto - '+v.type,_template:'box',_captcha:'false',_url:'https://alessiocogoni.com/'};
 }
 function showContactStatus(text,state='info') {
   contactStatus.textContent=text;contactStatus.dataset.state=state;
