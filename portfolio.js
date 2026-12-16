@@ -293,10 +293,10 @@ contactForm.addEventListener('submit',async event=>{
   if(document.getElementById('contactWebsite').value){showContactStatus('Invio bloccato. Riprova oppure usa il contatto diretto.','error');return;}
   const button=contactForm.querySelector('button[type="submit"]');
   sending=true;button.disabled=true;fallback.hidden=true;
-  const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),15000);
-  showContactStatus('Invio in corso…');
+  const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),60000);
+  showContactStatus('Invio in corso… può volerci qualche secondo.');
   try {
-    const response=await fetch(contactEndpoint,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(makePayload(values)),signal:controller.signal});
+    const response=await fetch(contactEndpoint,{method:'POST',headers:{Accept:'application/json'},body:new URLSearchParams(makePayload(values)),signal:controller.signal});
     const result=await response.json().catch(()=>({}));
     if(!response.ok||String(result.success)!=='true'||/activat|confirm your|verify your|confirmation email/i.test(String(result.message||'')))throw new Error('Invio non confermato');
     // Do not discard any edits made while the network request was pending.

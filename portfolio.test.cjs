@@ -45,7 +45,7 @@ test("service preselection and privacy validation",async()=>{
   f.nodes.contactPrivacy.checked=true;f.nodes.contactEmail.value="bad";await f.submit();assert.equal(sends,0);
 });
 test("success only after provider accepts; payload includes optional details",async()=>{
-  let body;const f=fixture(async(url,init)=>{body=JSON.parse(init.body);return response({success:"true",message:"Submitted"});});
+  let body;const f=fixture(async(url,init)=>{body=Object.fromEntries(new URLSearchParams(init.body));return response({success:"true",message:"Submitted"});});
   await f.submit();assert.equal(body["Tipo di richiesta"],"E-commerce");assert.equal(body["Budget indicativo"],"Da definire insieme");assert.equal(body["Tempistiche"],"Entro un mese");assert.equal(body._autoresponse,undefined);assert.equal(f.nodes.contactStatus.dataset.state,"ok");assert.equal(f.nodes.contactForm.resetCount,1);assert.equal(f.nodes.contactForm.button.disabled,false);
 });
 test("network failure, provider rejection and activation keep input and offer email fallback",async()=>{
