@@ -315,8 +315,8 @@ contactForm.addEventListener('submit',async event=>{
   const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),60000);
   showContactStatus('Invio in corso… può volerci qualche secondo.');
   try {
-    const payload=Object.fromEntries(makePayload(values).entries());
-    const response=await fetch(contactEndpoint,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(payload),signal:controller.signal});
+    const payload=makePayload(values);
+    const response=await fetch(contactEndpoint,{method:'POST',headers:{Accept:'application/json'},body:payload,signal:controller.signal});
     const responseText=await response.text();
     let result={};
     try { result=JSON.parse(responseText); } catch { /* Una risposta non JSON non conferma l'invio. */ }
