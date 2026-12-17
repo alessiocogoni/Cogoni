@@ -61,17 +61,72 @@
 </div>
 </section>
 <section class="stats-page section" id="statistiche" aria-labelledby="statsTitle">
-<div class="portfolio-stats" aria-labelledby="statsTitle">
-  <div class="stats-heading">
-    <p class="kicker">Il lavoro, in numeri</p>
-    <h3 id="statsTitle">Una panoramica <em>concreta</em></h3>
-    <p>I dati si aggiornano in base ai progetti, ai servizi e alle fasi di lavoro presenti in questa pagina.</p>
-  </div>
-  <div class="stats-grid">
-    <article class="stat-card"><span class="stat-icon" aria-hidden="true">⌘</span><strong class="stat-value" data-stat="projects">0</strong><span class="stat-label">Progetti nel portfolio</span><small>Demo e lavori presentati</small></article>
-    <article class="stat-card"><span class="stat-icon" aria-hidden="true">▦</span><strong class="stat-value" data-stat="services">0</strong><span class="stat-label">Tipologie di servizio</span><small>Soluzioni per attività e professionisti</small></article>
-    <article class="stat-card"><span class="stat-icon" aria-hidden="true">↗</span><strong class="stat-value" data-stat="steps">0</strong><span class="stat-label">Fasi del metodo</span><small>Dall’analisi alla consegna</small></article>
-    <article class="stat-card stat-card-note"><strong class="stat-value">04</strong><span class="stat-label">Su misura</span><small>Ogni progetto parte dalle tue esigenze</small></article>
+<div class="analytics-dashboard">
+  <aside class="analytics-sidebar" aria-label="Sezioni della dashboard">
+    <a class="analytics-brand" href="#inizio"><span class="analytics-brand-mark">AC</span><span><strong>Alessio Cogoni</strong><small>Web analytics</small></span></a>
+    <p class="analytics-nav-label">WORKSPACE</p>
+    <a class="analytics-nav-item is-active" href="#statistiche"><span>▦</span> Panoramica</a>
+    <a class="analytics-nav-item" href="#progetti"><span>▣</span> Progetti</a>
+    <a class="analytics-nav-item" href="#servizi"><span>◇</span> Servizi</a>
+    <a class="analytics-nav-item" href="#metodo"><span>⌘</span> Metodo</a>
+    <div class="analytics-sidebar-bottom"><span class="analytics-status-dot"></span> Portfolio online</div>
+  </aside>
+
+  <div class="analytics-main">
+    <div class="analytics-topline">
+      <div><p class="analytics-eyebrow">DASHBOARD / ANALYTICS</p><h2 id="statsTitle">Panoramica <em>portfolio</em></h2></div>
+      <div class="analytics-user"><span class="analytics-avatar">AC</span><span><strong>Alessio Cogoni</strong><small>Web developer</small></span></div>
+    </div>
+
+    <div class="analytics-top-grid">
+      <article class="analytics-panel analytics-live">
+        <div class="analytics-panel-heading"><span>Progetti nel portfolio</span><span class="analytics-live-dot">● LIVE</span></div>
+        <strong class="analytics-big-number" data-stat="projects">0</strong>
+        <div class="analytics-mini-chart" aria-hidden="true"><svg viewBox="0 0 300 92" preserveAspectRatio="none"><defs><linearGradient id="analyticsFillA" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ffad45" stop-opacity=".45"/><stop offset="1" stop-color="#ffad45" stop-opacity="0"/></linearGradient></defs><path class="analytics-area" d="M0 78 C28 70 30 55 54 60 S82 24 105 36 S139 76 161 53 S194 16 215 34 S251 58 270 24 S289 18 300 8 V92 H0Z"/><path class="analytics-line" d="M0 78 C28 70 30 55 54 60 S82 24 105 36 S139 76 161 53 S194 16 215 34 S251 58 270 24 S289 18 300 8"/></svg></div>
+        <div class="analytics-chart-labels"><span>Ideazione</span><span>Sviluppo</span><span>Consegna</span></div>
+      </article>
+
+      <article class="analytics-panel analytics-performance">
+        <div class="analytics-panel-heading"><span>Panoramica dei servizi</span><span class="analytics-dots">•••</span></div>
+        <div class="analytics-chart">
+          <div class="analytics-y-labels"><span>Web</span><span>E-commerce</span><span>Gestionali</span><span>Restyling</span></div>
+          <div class="analytics-bars" aria-label="Tipologie di servizio presenti nel portfolio"><i style="--bar:92%"></i><i style="--bar:76%"></i><i style="--bar:66%"></i><i style="--bar:54%"></i></div>
+        </div>
+        <div class="analytics-legend"><span><i></i> Aree di sviluppo</span><small>4 tipologie</small></div>
+      </article>
+
+      <article class="analytics-panel analytics-keymetrics">
+        <div class="analytics-panel-heading"><span>Key metrics</span><span class="analytics-dots">•••</span></div>
+        <div class="analytics-metric"><span>Servizi</span><strong data-stat="services">0</strong><svg viewBox="0 0 100 30" aria-hidden="true"><path d="M0 25 Q15 20 24 22 T44 13 T63 18 T80 5 T100 8"/></svg></div>
+        <div class="analytics-metric"><span>Fasi del metodo</span><strong data-stat="steps">0</strong><svg viewBox="0 0 100 30" aria-hidden="true"><path d="M0 24 Q15 22 25 14 T47 17 T65 7 T82 11 T100 3"/></svg></div>
+        <div class="analytics-metric"><span>Approccio</span><strong class="analytics-word">Su misura</strong><svg viewBox="0 0 100 30" aria-hidden="true"><path d="M0 24 Q17 22 30 18 T50 21 T68 8 T85 12 T100 4"/></svg></div>
+      </article>
+
+      <article class="analytics-panel analytics-code">
+        <div class="analytics-panel-heading"><span>Development workspace</span><span class="analytics-dots">•••</span></div>
+        <div class="analytics-code-tab"><span class="analytics-js">JS</span> portfolio.js <span>×</span></div>
+        <div class="analytics-code-body" aria-label="Esempio illustrativo di codice"><p><b>01</b> <span class="code-purple">const</span> portfolio = {</p><p><b>02</b> &nbsp;developer: <span class="code-green">'Alessio Cogoni'</span>,</p><p><b>03</b> &nbsp;focus: [<span class="code-green">'Web'</span>, <span class="code-green">'E-commerce'</span>],</p><p><b>04</b> &nbsp;solutions: <span class="code-orange">'su misura'</span>,</p><p><b>05</b> &nbsp;workflow: <span class="code-purple">['analisi', 'design',</span></p><p><b>06</b> &nbsp; <span class="code-purple">'sviluppo', 'consegna']</span></p><p><b>07</b> };</p><p><b>08</b> <span class="code-muted">// idee trasformate in progetti</span></p></div>
+        <div class="analytics-code-footer"><span>● Pronto</span><span>HTML · CSS · JS</span></div>
+      </article>
+    </div>
+
+    <div class="analytics-bottom-grid">
+      <article class="analytics-panel analytics-projects">
+        <div class="analytics-panel-heading"><span>Progetti in evidenza</span><a href="#progetti">Vedi tutti ↗</a></div>
+        <div class="analytics-project-list">
+          <a href="#progetti" class="analytics-project-item"><img src="img/casa-titina-attuale.jpg" alt="" loading="lazy"><span><strong>Casa Titina</strong><small>Web experience</small></span><b>01</b></a>
+          <a href="#progetti" class="analytics-project-item"><img src="img/daale.jpg" alt="" loading="lazy"><span><strong>Outlet DAALE</strong><small>E-commerce</small></span><b>02</b></a>
+          <a href="#progetti" class="analytics-project-item"><img src="img/ai-act.jpg" alt="" loading="lazy"><span><strong>AI ACT</strong><small>Web application</small></span><b>03</b></a>
+        </div>
+      </article>
+
+      <article class="analytics-panel analytics-workflow">
+        <div class="analytics-panel-heading"><span>Project workflow</span><span class="analytics-dots">•••</span></div>
+        <div class="analytics-step"><span class="analytics-step-number">01</span><span><strong>Ascolto e analisi</strong><small>Obiettivi e funzionalità</small></span><b>●</b></div>
+        <div class="analytics-step"><span class="analytics-step-number">02</span><span><strong>Design e sviluppo</strong><small>Interfaccia e realizzazione</small></span><b>●</b></div>
+        <div class="analytics-step"><span class="analytics-step-number">03</span><span><strong>Verifica e consegna</strong><small>Test e pubblicazione</small></span><b>●</b></div>
+      </article>
+    </div>
   </div>
 </div>
 </section>
