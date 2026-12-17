@@ -61,71 +61,100 @@
 </div>
 </section>
 <section class="stats-page section" id="statistiche" aria-labelledby="statsTitle">
-<div class="analytics-dashboard">
-  <aside class="analytics-sidebar" aria-label="Sezioni della dashboard">
-    <a class="analytics-brand" href="#inizio"><span class="analytics-brand-mark">AC</span><span><strong>Alessio Cogoni</strong><small>Web analytics</small></span></a>
-    <p class="analytics-nav-label">WORKSPACE</p>
-    <a class="analytics-nav-item is-active" href="#statistiche"><span>▦</span> Panoramica</a>
-    <a class="analytics-nav-item" href="#progetti"><span>▣</span> Progetti</a>
-    <a class="analytics-nav-item" href="#servizi"><span>◇</span> Servizi</a>
-    <a class="analytics-nav-item" href="#metodo"><span>⌘</span> Metodo</a>
-    <div class="analytics-sidebar-bottom"><span class="analytics-status-dot"></span> Portfolio online</div>
+<div class="analytics-dashboard exact-layout">
+  <aside class="analytics-sidebar">
+    <a class="analytics-brand" href="#inizio"><span class="analytics-brand-mark">A</span><span><strong>Alessio Cogoni</strong><small>Digital Developer</small></span></a>
+    <nav class="analytics-side-nav" aria-label="Dashboard">
+      <a href="#inizio"><span>⌂</span> Home</a>
+      <a class="is-active" href="#statistiche"><span>▥</span> Analytics</a>
+      <a href="#progetti"><span>▧</span> Wireframes</a>
+      <a href="#servizi"><span>‹›</span> Code Editor</a>
+      <a href="#progetti"><span>▱</span> Projects</a>
+      <a href="#metodo"><span>▤</span> Reports</a>
+      <a href="#contatti"><span>⚙</span> Settings</a>
+    </nav>
+    <a class="analytics-side-settings" href="#contatti"><span>⚙</span> Settings</a>
   </aside>
 
   <div class="analytics-main">
-    <div class="analytics-topline">
-      <div><p class="analytics-eyebrow">DASHBOARD / ANALYTICS</p><h2 id="statsTitle">Panoramica <em>portfolio</em></h2></div>
-      <div class="analytics-user"><span class="analytics-avatar">AC</span><span><strong>Alessio Cogoni</strong><small>Web developer</small></span></div>
-    </div>
+    <header class="analytics-toolbar">
+      <div class="analytics-search"><span>⌕</span><span>Search...</span></div>
+      <div class="analytics-toolbar-right"><span class="analytics-bell">♧<i>3</i></span><span class="analytics-avatar">AC</span><strong>Alessio Cogoni</strong><span class="analytics-chevron">⌄</span></div>
+    </header>
 
-    <div class="analytics-top-grid">
-      <article class="analytics-panel analytics-live">
-        <div class="analytics-panel-heading"><span>Progetti nel portfolio</span><span class="analytics-live-dot">● LIVE</span></div>
-        <strong class="analytics-big-number" data-stat="projects">0</strong>
-        <div class="analytics-mini-chart" aria-hidden="true"><svg viewBox="0 0 300 92" preserveAspectRatio="none"><defs><linearGradient id="analyticsFillA" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ffad45" stop-opacity=".45"/><stop offset="1" stop-color="#ffad45" stop-opacity="0"/></linearGradient></defs><path class="analytics-area" d="M0 78 C28 70 30 55 54 60 S82 24 105 36 S139 76 161 53 S194 16 215 34 S251 58 270 24 S289 18 300 8 V92 H0Z"/><path class="analytics-line" d="M0 78 C28 70 30 55 54 60 S82 24 105 36 S139 76 161 53 S194 16 215 34 S251 58 270 24 S289 18 300 8"/></svg></div>
-        <div class="analytics-chart-labels"><span>Ideazione</span><span>Sviluppo</span><span>Consegna</span></div>
+    <div class="analytics-layout-grid">
+      <article class="analytics-panel analytics-active">
+        <div class="analytics-panel-heading"><span>Progetti nel portfolio</span><span class="analytics-dots">•••</span></div>
+        <strong class="analytics-big-number" data-stat="projects">04</strong>
+        <div class="analytics-active-chart" aria-hidden="true"><svg viewBox="0 0 300 120" preserveAspectRatio="none"><defs><linearGradient id="activeGlow" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ffad45" stop-opacity=".5"/><stop offset="1" stop-color="#ffad45" stop-opacity="0"/></linearGradient></defs><path class="analytics-fill" d="M0 94 C28 82 40 77 62 68 S92 26 113 42 S138 101 161 76 S196 70 217 49 S246 55 265 25 S288 34 300 12 V120 H0Z"/><path class="analytics-stroke" d="M0 94 C28 82 40 77 62 68 S92 26 113 42 S138 101 161 76 S196 70 217 49 S246 55 265 25 S288 34 300 12"/></svg></div>
+        <div class="analytics-axis-labels"><span>Web</span><span>Shop</span><span>App</span><span>UX</span><span>Web</span></div>
       </article>
 
       <article class="analytics-panel analytics-performance">
-        <div class="analytics-panel-heading"><span>Panoramica dei servizi</span><span class="analytics-dots">•••</span></div>
-        <div class="analytics-chart">
-          <div class="analytics-y-labels"><span>Web</span><span>E-commerce</span><span>Gestionali</span><span>Restyling</span></div>
-          <div class="analytics-bars" aria-label="Tipologie di servizio presenti nel portfolio"><i style="--bar:92%"></i><i style="--bar:76%"></i><i style="--bar:66%"></i><i style="--bar:54%"></i></div>
-        </div>
-        <div class="analytics-legend"><span><i></i> Aree di sviluppo</span><small>4 tipologie</small></div>
+        <div class="analytics-panel-heading"><span>Performance overview</span><span class="analytics-dots">•••</span></div>
+        <div class="analytics-large-chart"><div class="analytics-chart-guides"><i></i><i></i><i></i><i></i><i></i></div><svg viewBox="0 0 360 170" preserveAspectRatio="none" aria-label="Grafico illustrativo delle aree di sviluppo"><path class="chart-line chart-line-one" d="M0 132 C22 118 30 88 58 100 S93 132 118 55 S155 108 181 92 S211 38 237 73 S276 121 300 50 S334 65 360 35"/><path class="chart-line chart-line-two" d="M0 145 C25 132 38 116 58 125 S95 80 118 111 S151 132 181 105 S213 122 237 110 S277 76 300 95 S337 110 360 80"/></svg></div>
+        <div class="analytics-chart-legend"><span><i class="legend-orange"></i> Siti web</span><span><i class="legend-yellow"></i> E-commerce</span><span><i class="legend-muted"></i> Applicazioni</span><small>Portfolio</small></div>
       </article>
 
       <article class="analytics-panel analytics-keymetrics">
-        <div class="analytics-panel-heading"><span>Key metrics</span><span class="analytics-dots">•••</span></div>
-        <div class="analytics-metric"><span>Servizi</span><strong data-stat="services">0</strong><svg viewBox="0 0 100 30" aria-hidden="true"><path d="M0 25 Q15 20 24 22 T44 13 T63 18 T80 5 T100 8"/></svg></div>
-        <div class="analytics-metric"><span>Fasi del metodo</span><strong data-stat="steps">0</strong><svg viewBox="0 0 100 30" aria-hidden="true"><path d="M0 24 Q15 22 25 14 T47 17 T65 7 T82 11 T100 3"/></svg></div>
-        <div class="analytics-metric"><span>Approccio</span><strong class="analytics-word">Su misura</strong><svg viewBox="0 0 100 30" aria-hidden="true"><path d="M0 24 Q17 22 30 18 T50 21 T68 8 T85 12 T100 4"/></svg></div>
+        <div class="analytics-panel-heading"><span>Key metrics</span></div>
+        <div class="analytics-metric"><span>Progetti</span><strong data-stat="projects">04</strong><svg viewBox="0 0 100 30"><path d="M0 25 Q15 20 24 22 T44 13 T63 18 T80 5 T100 8"/></svg></div>
+        <div class="analytics-metric"><span>Servizi</span><strong data-stat="services">04</strong><svg viewBox="0 0 100 30"><path d="M0 24 Q15 22 25 14 T47 17 T65 7 T82 11 T100 3"/></svg></div>
+        <div class="analytics-metric"><span>Fasi</span><strong data-stat="steps">03</strong><svg viewBox="0 0 100 30"><path d="M0 24 Q17 22 30 18 T50 21 T68 8 T85 12 T100 4"/></svg></div>
+        <div class="analytics-metric-foot">Dati relativi ai contenuti del portfolio</div>
       </article>
 
       <article class="analytics-panel analytics-code">
-        <div class="analytics-panel-heading"><span>Development workspace</span><span class="analytics-dots">•••</span></div>
-        <div class="analytics-code-tab"><span class="analytics-js">JS</span> portfolio.js <span>×</span></div>
-        <div class="analytics-code-body" aria-label="Esempio illustrativo di codice"><p><b>01</b> <span class="code-purple">const</span> portfolio = {</p><p><b>02</b> &nbsp;developer: <span class="code-green">'Alessio Cogoni'</span>,</p><p><b>03</b> &nbsp;focus: [<span class="code-green">'Web'</span>, <span class="code-green">'E-commerce'</span>],</p><p><b>04</b> &nbsp;solutions: <span class="code-orange">'su misura'</span>,</p><p><b>05</b> &nbsp;workflow: <span class="code-purple">['analisi', 'design',</span></p><p><b>06</b> &nbsp; <span class="code-purple">'sviluppo', 'consegna']</span></p><p><b>07</b> };</p><p><b>08</b> <span class="code-muted">// idee trasformate in progetti</span></p></div>
-        <div class="analytics-code-footer"><span>● Pronto</span><span>HTML · CSS · JS</span></div>
+        <div class="analytics-panel-heading"><span>Integrated Code Editor</span><span class="analytics-dots">•••</span></div>
+        <div class="analytics-editor-tab"><span class="editor-js">JS</span> portfolio.js <span>×</span></div>
+        <div class="analytics-code-body">
+          <p><b>1</b> <span class="code-purple">const</span> developer = {</p>
+          <p><b>2</b> &nbsp;name: <span class="code-green">'Alessio Cogoni'</span>,</p>
+          <p><b>3</b> &nbsp;role: <span class="code-green">'Web Developer'</span>,</p>
+          <p><b>4</b> &nbsp;location: <span class="code-green">'Sardegna, IT'</span>,</p>
+          <p><b>5</b> &nbsp;services: [</p>
+          <p><b>6</b> &nbsp;&nbsp;<span class="code-green">'Web design'</span>,</p>
+          <p><b>7</b> &nbsp;&nbsp;<span class="code-green">'E-commerce'</span>,</p>
+          <p><b>8</b> &nbsp;&nbsp;<span class="code-green">'Web applications'</span></p>
+          <p><b>9</b> &nbsp;],</p>
+          <p><b>10</b> &nbsp;approach: <span class="code-orange">'custom'</span></p>
+          <p><b>11</b> };</p>
+          <p><b>12</b></p>
+          <p><b>13</b> <span class="code-muted">// Turning ideas into digital</span></p>
+          <p><b>14</b> <span class="code-muted">// experiences.</span></p>
+          <p><b>15</b> <span class="code-purple">export default</span> developer;</p>
+          <p><b>16</b> <span class="code-caret">▍</span></p>
+        </div>
+        <div class="analytics-editor-status"><span>● Ready</span><span>Branch: main</span><span>Errors: 0</span></div>
       </article>
-    </div>
 
-    <div class="analytics-bottom-grid">
-      <article class="analytics-panel analytics-projects">
-        <div class="analytics-panel-heading"><span>Progetti in evidenza</span><a href="#progetti">Vedi tutti ↗</a></div>
-        <div class="analytics-project-list">
-          <a href="#progetti" class="analytics-project-item"><img src="img/casa-titina-attuale.jpg" alt="" loading="lazy"><span><strong>Casa Titina</strong><small>Web experience</small></span><b>01</b></a>
-          <a href="#progetti" class="analytics-project-item"><img src="img/daale.jpg" alt="" loading="lazy"><span><strong>Outlet DAALE</strong><small>E-commerce</small></span><b>02</b></a>
-          <a href="#progetti" class="analytics-project-item"><img src="img/ai-act.jpg" alt="" loading="lazy"><span><strong>AI ACT</strong><small>Web application</small></span><b>03</b></a>
+      <article class="analytics-panel analytics-wireframes">
+        <div class="analytics-panel-heading"><span>UX/UI Wireframes</span><span class="analytics-dots">•••</span></div>
+        <div class="analytics-wireframe-grid">
+          <a class="wireframe-card" href="#progetti"><img src="img/casa-titina-attuale.jpg" alt="Anteprima progetto Casa Titina"><span>Casa Titina</span><small>Website experience</small></a>
+          <a class="wireframe-card" href="#progetti"><img src="img/daale.jpg" alt="Anteprima progetto Outlet DAALE"><span>Outlet DAALE</span><small>E-commerce layout</small></a>
+          <a class="wireframe-card" href="#progetti"><img src="img/ai-act.jpg" alt="Anteprima progetto AI ACT"><span>AI ACT</span><small>Web application</small></a>
         </div>
       </article>
 
-      <article class="analytics-panel analytics-workflow">
-        <div class="analytics-panel-heading"><span>Project workflow</span><span class="analytics-dots">•••</span></div>
-        <div class="analytics-step"><span class="analytics-step-number">01</span><span><strong>Ascolto e analisi</strong><small>Obiettivi e funzionalità</small></span><b>●</b></div>
-        <div class="analytics-step"><span class="analytics-step-number">02</span><span><strong>Design e sviluppo</strong><small>Interfaccia e realizzazione</small></span><b>●</b></div>
-        <div class="analytics-step"><span class="analytics-step-number">03</span><span><strong>Verifica e consegna</strong><small>Test e pubblicazione</small></span><b>●</b></div>
-      </article>
+      <div class="analytics-side-stack">
+        <article class="analytics-panel analytics-project-status">
+          <div class="analytics-panel-heading"><span>Project Status</span><span class="analytics-dots">•••</span></div>
+          <div class="analytics-table">
+            <div class="analytics-table-row analytics-table-head"><span>Project name</span><span>Type</span><span>Portfolio</span></div>
+            <div class="analytics-table-row"><strong>Casa Titina</strong><span>Website</span><i><b style="--progress:100%"></b></i></div>
+            <div class="analytics-table-row"><strong>Outlet DAALE</strong><span>E-commerce</span><i><b style="--progress:100%"></b></i></div>
+            <div class="analytics-table-row"><strong>AI ACT</strong><span>Application</span><i><b style="--progress:100%"></b></i></div>
+            <div class="analytics-table-row"><strong>Sotto la Torre</strong><span>Website</span><i><b style="--progress:100%"></b></i></div>
+          </div>
+        </article>
+        <article class="analytics-panel analytics-activity">
+          <div class="analytics-panel-heading"><span>Portfolio overview</span><span class="analytics-dots">•••</span></div>
+          <div class="analytics-activity-item"><span class="activity-avatar">01</span><span><strong>Web experiences</strong><small>Casa Titina · Sotto la Torre</small></span><b>↗</b></div>
+          <div class="analytics-activity-item"><span class="activity-avatar">02</span><span><strong>E-commerce</strong><small>Outlet DAALE</small></span><b>↗</b></div>
+          <div class="analytics-activity-item"><span class="activity-avatar">03</span><span><strong>Web application</strong><small>AI ACT</small></span><b>↗</b></div>
+        </article>
+      </div>
     </div>
   </div>
 </div>
