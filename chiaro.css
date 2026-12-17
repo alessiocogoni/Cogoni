@@ -345,3 +345,8 @@ footer .wordmark{color:var(--ink);font-size:21px}footer p{margin:0}
     padding:14px;
   }
 }
+
+/* Pulsante Statistiche accanto a Contattami */
+.nav-statistics-cta{background:#269fe8;border-color:#269fe8;color:#fff;white-space:nowrap}
+.nav-statistics-cta:hover{background:#1688cf;border-color:#1688cf;color:#fff}
+@media(max-width:700px){.topbar{gap:7px}.nav-statistics-cta,.nav-contact-cta{padding:9px 10px;min-height:42px;font-size:13px}}
