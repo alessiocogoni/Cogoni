@@ -630,3 +630,71 @@ footer .wordmark{color:var(--ink);font-size:21px}footer p{margin:0}
     display:block;
   }
 }
+
+
+/* Card singole per ogni area, senza un contenitore generale attorno. */
+.stats-page .analytics-dashboard.exact-layout{
+  background:transparent !important;
+  border:0 !important;
+  box-shadow:none !important;
+}
+.stats-page .analytics-dashboard.exact-layout > .analytics-main{
+  background:transparent !important;
+  padding:18px 0 !important;
+}
+.stats-page .analytics-layout-grid{
+  gap:20px !important;
+  align-items:stretch;
+}
+.stats-page .exact-layout .analytics-panel{
+  background:#fff !important;
+  border:1px solid #e5eaf1 !important;
+  border-radius:14px !important;
+  box-shadow:0 4px 16px rgba(31,41,55,.055) !important;
+  padding:18px !important;
+  overflow:hidden !important;
+}
+.stats-page .exact-layout .analytics-panel:hover{
+  transform:translateY(-2px) !important;
+  border-color:#cbd8e7 !important;
+  box-shadow:0 8px 22px rgba(31,41,55,.08) !important;
+}
+.stats-page .analytics-code{
+  border-left:0 !important;
+}
+.stats-page .analytics-wireframes{
+  padding:18px !important;
+}
+.stats-page .analytics-project-status,
+.stats-page .analytics-activity{
+  padding:18px !important;
+}
+.stats-page .analytics-activity{
+  display:block !important;
+}
+.stats-page .analytics-editor-tab{
+  border:0 !important;
+  border-bottom:1px solid #e8edf3 !important;
+  border-radius:0 !important;
+}
+.stats-page .exact-layout .analytics-code-body{
+  border:0 !important;
+  border-radius:0 !important;
+  background:#f7f9fc !important;
+}
+.stats-page .analytics-editor-status{
+  border-top:1px solid #e8edf3 !important;
+}
+.stats-page .wireframe-card{
+  padding:8px !important;
+  border:1px solid #e8edf3 !important;
+  border-radius:10px !important;
+  background:#f9fbfd !important;
+}
+.stats-page .wireframe-card img{
+  border-radius:7px !important;
+}
+@media(max-width:760px){
+  .stats-page .analytics-layout-grid{gap:14px !important}
+  .stats-page .exact-layout .analytics-panel{padding:15px !important}
+}
