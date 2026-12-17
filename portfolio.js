@@ -275,7 +275,13 @@ function validateRequest(v) {
   return '';
 }
 function makePayload(v) {
-  return {name:v.name,email:v.email,'Azienda':v.company||'Non indicata','Tipo di richiesta':v.type,'Budget indicativo':v.budget||'Non indicato','Tempistiche':v.timing||'Non indicate','Messaggio':v.message,'Informativa privacy':'Presa visione',_subject:'Richiesta di progetto - '+v.type,_template:'box',_captcha:'false',_url:'https://alessiocogoni.com/'};
+  const payload = new FormData(contactForm);
+  payload.set('name',v.name);payload.set('email',v.email);payload.set('message',v.message);
+  payload.set('Azienda',v.company||'Non indicata');payload.set('Tipo di richiesta',v.type);
+  payload.set('Budget indicativo',v.budget||'Non indicato');payload.set('Tempistiche',v.timing||'Non indicate');
+  payload.set('Informativa privacy','Presa visione');payload.set('_subject','Richiesta di progetto - '+v.type);
+  payload.set('_template','box');payload.set('_captcha','false');payload.set('_url','https://alessiocogoni.com/');
+  return payload;
 }
 function showContactStatus(text,state='info') {
   contactStatus.textContent=text;contactStatus.dataset.state=state;
