@@ -245,6 +245,9 @@ const fallback = document.getElementById('contactFallback');
 const draft = document.getElementById('contactDraft');
 const copy = document.getElementById('contactCopy');
 const contactEndpoint = 'https://formsubmit.co/ajax/' + email;
+// Gestiamo la validazione nel submit per mostrare sempre un feedback chiaro,
+// anche quando i select personalizzati non superano la validazione nativa.
+contactForm.noValidate = true;
 let sending = false, fallbackText = '';
 function selectService(value) {
   const field = document.getElementById('contactType');
@@ -264,7 +267,9 @@ function requestText(v) {
   return ['Nome: '+v.name,'Email: '+v.email,v.company?'Azienda: '+v.company:'','Servizio: '+v.type,v.budget?'Budget indicativo: '+v.budget:'',v.timing?'Tempistiche: '+v.timing:'','','Descrizione:',v.message].filter((line,i)=>line||i>=6).join('\n');
 }
 function validateRequest(v) {
-  if(!v.name||!v.message||!v.type)return 'Completa nome, servizio e descrizione del progetto.';
+  if(!v.name)return 'Inserisci il tuo nome e cognome.';
+  if(!v.type)return 'Seleziona la tipologia del progetto.';
+  if(!v.message)return 'Descrivi brevemente il progetto.';
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email))return 'Inserisci un indirizzo email valido.';
   if(!v.privacy)return 'Prendi visione dell’informativa privacy prima di inviare.';
   return '';
@@ -289,16 +294,21 @@ contactForm.addEventListener('submit',async event=>{
   event.preventDefault();
   if(sending)return;
   const values=readRequest(), error=validateRequest(values);
-  if(error){showContactStatus(error,'error');return;}
+  if(error){
+    showContactStatus(error,'error');
+    const target=!values.name?document.getElementById('contactName'):!values.email?document.getElementById('contactEmail'):!values.type?document.getElementById('contactTypeButton'):!values.message?document.getElementById('contactMessage'):document.getElementById('contactPrivacy');
+    target?.focus({preventScroll:false});
+    return;
+  }
   if(document.getElementById('contactWebsite').value){showContactStatus('Invio bloccato. Riprova oppure usa il contatto diretto.','error');return;}
   const button=contactForm.querySelector('button[type="submit"]');
   sending=true;button.disabled=true;fallback.hidden=true;
   const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),60000);
   showContactStatus('Invio in corso… può volerci qualche secondo.');
   try {
-    const response=await fetch(contactEndpoint,{method:'POST',headers:{Accept:'application/json'},body:new URLSearchParams(makePayload(values)),signal:controller.signal});
+    const response=await fetch(contactEndpoint,{method:'POST',headers:{Accept:'application/json'},body:makePayload(values),signal:controller.signal});
     const result=await response.json().catch(()=>({}));
-    if(!response.ok||String(result.success)!=='true'||/activat|confirm your|verify your|confirmation email/i.test(String(result.message||'')))throw new Error('Invio non confermato');
+    if(!response.ok||(result.success!==true&&String(result.success)!=='true')||/activat|confirm your|verify your|confirmation email/i.test(String(result.message||'')))throw new Error('Invio non confermato');
     // Do not discard any edits made while the network request was pending.
     const unchanged=JSON.stringify(readRequest())===JSON.stringify(values);
     showContactStatus(unchanged?'Richiesta accettata dal servizio di invio. Grazie per avermi contattato!':'La richiesta precedente è stata accettata. Le nuove modifiche sono ancora nel modulo.','ok');
