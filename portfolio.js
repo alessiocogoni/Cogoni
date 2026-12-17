@@ -261,7 +261,8 @@ document.querySelectorAll('[data-service]').forEach(link => link.addEventListene
 function readRequest() {
   const get = id => document.getElementById(id).value.trim();
   const selected = id => {const node=document.getElementById(id);return node.value ? node.options[node.selectedIndex].text : '';};
-  return {name:get('contactName'),email:get('contactEmail'),phone:get('contactPhone'),company:get('contactCompany'),type:selected('contactType'),budget:selected('contactBudget'),timing:selected('contactTiming'),message:get('contactMessage'),privacy:document.getElementById('contactPrivacy').checked};
+  const prefix=get('contactPhonePrefix'),number=get('contactPhone');
+  return {name:get('contactName'),email:get('contactEmail'),phone:[prefix,number].filter(Boolean).join(' '),company:get('contactCompany'),type:selected('contactType'),budget:selected('contactBudget'),timing:selected('contactTiming'),message:get('contactMessage'),privacy:document.getElementById('contactPrivacy').checked};
 }
 function requestText(v) {
   return ['Nome: '+v.name,'Email: '+v.email,v.phone?'Telefono: '+v.phone:'',v.company?'Azienda: '+v.company:'','Servizio: '+v.type,v.budget?'Budget indicativo: '+v.budget:'',v.timing?'Tempistiche: '+v.timing:'','','Descrizione:',v.message].filter((line,i)=>line||i>=7).join('\n');
