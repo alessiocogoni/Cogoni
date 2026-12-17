@@ -261,10 +261,10 @@ document.querySelectorAll('[data-service]').forEach(link => link.addEventListene
 function readRequest() {
   const get = id => document.getElementById(id).value.trim();
   const selected = id => {const node=document.getElementById(id);return node.value ? node.options[node.selectedIndex].text : '';};
-  return {name:get('contactName'),email:get('contactEmail'),company:get('contactCompany'),type:selected('contactType'),budget:selected('contactBudget'),timing:selected('contactTiming'),message:get('contactMessage'),privacy:document.getElementById('contactPrivacy').checked};
+  return {name:get('contactName'),email:get('contactEmail'),phone:get('contactPhone'),company:get('contactCompany'),type:selected('contactType'),budget:selected('contactBudget'),timing:selected('contactTiming'),message:get('contactMessage'),privacy:document.getElementById('contactPrivacy').checked};
 }
 function requestText(v) {
-  return ['Nome: '+v.name,'Email: '+v.email,v.company?'Azienda: '+v.company:'','Servizio: '+v.type,v.budget?'Budget indicativo: '+v.budget:'',v.timing?'Tempistiche: '+v.timing:'','','Descrizione:',v.message].filter((line,i)=>line||i>=6).join('\n');
+  return ['Nome: '+v.name,'Email: '+v.email,v.phone?'Telefono: '+v.phone:'',v.company?'Azienda: '+v.company:'','Servizio: '+v.type,v.budget?'Budget indicativo: '+v.budget:'',v.timing?'Tempistiche: '+v.timing:'','','Descrizione:',v.message].filter((line,i)=>line||i>=7).join('\n');
 }
 function validateRequest(v) {
   if(!v.name)return 'Inserisci il tuo nome e cognome.';
@@ -276,7 +276,7 @@ function validateRequest(v) {
 }
 function makePayload(v) {
   const payload = new FormData(contactForm);
-  payload.set('name',v.name);payload.set('email',v.email);payload.set('message',v.message);
+  payload.set('name',v.name);payload.set('email',v.email);payload.set('phone',v.phone||'Non indicato');payload.set('message',v.message);
   payload.set('Azienda',v.company||'Non indicata');payload.set('Tipo di richiesta',v.type);
   payload.set('Budget indicativo',v.budget||'Non indicato');payload.set('Tempistiche',v.timing||'Non indicate');
   payload.set('Informativa privacy','Presa visione');payload.set('_subject','Richiesta di progetto - '+v.type);
