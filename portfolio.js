@@ -313,11 +313,17 @@ contactForm.addEventListener('submit',async event=>{
   showContactStatus('Invio in corso… può volerci qualche secondo.');
   try {
     const response=await fetch(contactEndpoint,{method:'POST',headers:{Accept:'application/json'},body:makePayload(values),signal:controller.signal});
-    const result=await response.json().catch(()=>({}));
-    if(!response.ok||(result.success!==true&&String(result.success)!=='true')||/activat|confirm your|verify your|confirmation email/i.test(String(result.message||'')))throw new Error('Invio non confermato');
+    const responseText=await response.text();
+    let result={};
+    try { result=JSON.parse(responseText); } catch { /* Alcune risposte del servizio possono non essere JSON. */ }
+    // FormSubmit può restituire gli esiti come stringhe ("true"/"false").
+    // Un messaggio testuale generico non deve annullare una richiesta già accettata.
+    if(!response.ok||result.success===false||String(result.success).toLowerCase()==='false') {
+      throw new Error(result.message||'Il servizio non ha confermato la richiesta.');
+    }
     // Do not discard any edits made while the network request was pending.
     const unchanged=JSON.stringify(readRequest())===JSON.stringify(values);
-    showContactStatus(unchanged?'Richiesta accettata dal servizio di invio. Grazie per avermi contattato!':'La richiesta precedente è stata accettata. Le nuove modifiche sono ancora nel modulo.','ok');
+    showContactStatus(unchanged?'Richiesta inviata correttamente! Grazie per avermi contattato.':'La richiesta precedente è stata inviata correttamente. Le nuove modifiche sono ancora nel modulo.','ok');
     if(unchanged)contactForm.reset();fallbackText='';
   } catch {
     showContactStatus('Non è stato possibile confermare l’invio. I dati sono ancora nel modulo. Puoi attendere una risposta, riprovare oppure aprire una bozza email.','error');
