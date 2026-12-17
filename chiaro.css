@@ -698,3 +698,41 @@ footer .wordmark{color:var(--ink);font-size:21px}footer p{margin:0}
   .stats-page .analytics-layout-grid{gap:14px !important}
   .stats-page .exact-layout .analytics-panel{padding:15px !important}
 }
+
+
+/* UX/UI Wireframes: copertine quadrate compatte, senza didascalie */
+.stats-page .analytics-wireframes .analytics-wireframe-grid{
+  display:grid !important;
+  grid-template-columns:repeat(4,minmax(0,1fr)) !important;
+  gap:10px !important;
+}
+.stats-page .analytics-wireframes .wireframe-card{
+  display:block !important;
+  width:100% !important;
+  min-width:0 !important;
+  aspect-ratio:1 / 1 !important;
+  padding:0 !important;
+  overflow:hidden !important;
+  border:1px solid #e5eaf1 !important;
+  border-radius:10px !important;
+  background:#fff !important;
+  text-decoration:none !important;
+}
+.stats-page .analytics-wireframes .wireframe-card img{
+  display:block !important;
+  width:100% !important;
+  height:100% !important;
+  aspect-ratio:1 / 1 !important;
+  object-fit:cover !important;
+  border-radius:0 !important;
+}
+.stats-page .analytics-wireframes .wireframe-card span,
+.stats-page .analytics-wireframes .wireframe-card small{
+  display:none !important;
+}
+@media(max-width:760px){
+  .stats-page .analytics-wireframes .analytics-wireframe-grid{
+    grid-template-columns:repeat(4,minmax(0,1fr)) !important;
+    gap:8px !important;
+  }
+}
