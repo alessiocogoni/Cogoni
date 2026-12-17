@@ -400,3 +400,63 @@ footer .wordmark{color:var(--ink);font-size:21px}footer p{margin:0}
 .stats-page .analytics-activity-item small{color:#687386}
 .stats-page .activity-avatar{background:#fff5e9;border-color:#f0c58f;color:#a65d16}
 .stats-page .analytics-panel:hover{border-color:#cbd5e1}
+
+
+/* FIX definitivo: tutta la sezione Statistiche usa il tema bianco. */
+.stats-page,
+.stats-page .analytics-dashboard,
+.stats-page .analytics-main{
+  background:#fff !important;
+  color:#202938 !important;
+}
+.stats-page .analytics-dashboard{
+  border:1px solid #e3e8f0 !important;
+  box-shadow:0 12px 36px rgba(31,41,55,.07) !important;
+}
+.stats-page .analytics-panel{
+  background:#fff !important;
+  color:#202938 !important;
+  border:1px solid #e4e9f1 !important;
+  box-shadow:0 4px 16px rgba(31,41,55,.045) !important;
+}
+.stats-page .analytics-panel-heading,
+.stats-page .analytics-panel-heading *,
+.stats-page .analytics-table-row strong,
+.stats-page .analytics-active .analytics-big-number,
+.stats-page .analytics-keymetrics .analytics-metric strong{
+  color:#202938 !important;
+}
+.stats-page .analytics-axis-labels,
+.stats-page .analytics-chart-legend,
+.stats-page .analytics-chart-legend small,
+.stats-page .analytics-keymetrics .analytics-metric>span,
+.stats-page .analytics-metric-foot,
+.stats-page .analytics-table-row,
+.stats-page .analytics-table-head,
+.stats-page .analytics-activity-item small,
+.stats-page .analytics-editor-status,
+.stats-page .wireframe-card small{
+  color:#687386 !important;
+}
+.stats-page .analytics-code-body{
+  background:#fbfcfe !important;
+  color:#344054 !important;
+}
+.stats-page .analytics-editor-tab{
+  background:#f1f4f8 !important;
+  color:#344054 !important;
+  border-color:#e4e9f1 !important;
+}
+.stats-page .wireframe-card{
+  background:#f8fafc !important;
+  color:#202938 !important;
+  border-color:#e2e8f0 !important;
+}
+.stats-page .analytics-metric,
+.stats-page .analytics-table-row,
+.stats-page .analytics-activity-item{
+  border-color:#edf0f5 !important;
+}
+.stats-page .analytics-large-chart{
+  background:repeating-linear-gradient(to bottom,transparent 0,transparent 31px,#e9edf3 32px) !important;
+}
