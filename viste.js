@@ -11,7 +11,7 @@
     inizio: 'home', social: 'home',
     profilo: 'home', linguaggi: 'home', metodo: 'metodo',
     servizi: 'servizi', faq: 'faq',
-    progetti: 'progetti',
+    progetti: 'progetti', statistiche: 'statistiche',
     contatti: 'contatti'
   };
   const root = document.documentElement;
