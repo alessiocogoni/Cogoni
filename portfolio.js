@@ -309,4 +309,30 @@ contactForm.addEventListener('submit',async event=>{
   } finally {clearTimeout(timeout);sending=false;button.disabled=false;}
 });
 contactForm.addEventListener('input',()=>{if(!sending){if(!fallback.hidden)showFallback(readRequest());else fallbackText='';if(contactStatus.dataset.state==='ok')showContactStatus('');}});
+// Statistiche reali: conteggio derivato dagli elementi effettivi del portfolio.
+const statTargets = {
+  projects: document.querySelectorAll('#progetti .project').length,
+  services: document.querySelectorAll('#servizi .service-card').length,
+  steps: document.querySelectorAll('#metodo .process-grid article').length
+};
+function revealStats() {
+  document.querySelectorAll('[data-stat]').forEach(node => {
+    const key = node.dataset.stat;
+    const target = statTargets[key];
+    if (typeof target !== 'number') return;
+    node.textContent = String(target);
+  });
+}
+const statsPanel = document.querySelector('.portfolio-stats');
+if (statsPanel && 'IntersectionObserver' in window) {
+  const statsObserver = new IntersectionObserver(entries => {
+    if (entries.some(entry => entry.isIntersecting)) {
+      revealStats();
+      statsObserver.disconnect();
+    }
+  }, {threshold:0.2});
+  statsObserver.observe(statsPanel);
+} else {
+  revealStats();
+}
 document.getElementById('year').textContent=new Date().getFullYear();
