@@ -350,3 +350,53 @@ footer .wordmark{color:var(--ink);font-size:21px}footer p{margin:0}
 .nav-statistics-cta{background:#269fe8;border-color:#269fe8;color:#fff;white-space:nowrap}
 .nav-statistics-cta:hover{background:#1688cf;border-color:#1688cf;color:#fff}
 @media(max-width:700px){.topbar{gap:7px}.nav-statistics-cta,.nav-contact-cta{padding:9px 10px;min-height:42px;font-size:13px}}
+
+
+/* Tema chiaro per la dashboard Statistiche: coerente con il portfolio bianco. */
+.stats-page .analytics-dashboard.exact-layout{
+  background:#f7f9fc;
+  color:#202938;
+  border:1px solid #e3e8f0;
+  box-shadow:0 18px 48px rgba(31,41,55,.08);
+}
+.stats-page .analytics-dashboard.exact-layout > .analytics-main{
+  background:radial-gradient(ellipse at 60% 0%,rgba(38,159,232,.055),transparent 40%),#f7f9fc;
+}
+.stats-page .exact-layout .analytics-panel{
+  background:#fff;
+  border:1px solid #e4e9f1;
+  box-shadow:0 5px 18px rgba(31,41,55,.045);
+}
+.stats-page .exact-layout .analytics-panel-heading{color:#202938}
+.stats-page .exact-layout .analytics-dots{color:#8792a2}
+.stats-page .analytics-active .analytics-big-number,
+.stats-page .analytics-keymetrics .analytics-metric strong{color:#172033}
+.stats-page .analytics-axis-labels,
+.stats-page .analytics-chart-legend,
+.stats-page .analytics-chart-legend small,
+.stats-page .analytics-keymetrics .analytics-metric>span,
+.stats-page .analytics-metric-foot{color:#687386}
+.stats-page .analytics-keymetrics .analytics-metric{border-bottom-color:#edf0f5}
+.stats-page .analytics-large-chart{background:repeating-linear-gradient(to bottom,transparent 0,transparent 31px,#e9edf3 32px)}
+.stats-page .analytics-chart-guides i{border-top-color:#edf0f5}
+.stats-page .analytics-editor-tab{background:#f1f4f8;border-bottom-color:#e4e9f1;color:#344054}
+.stats-page .exact-layout .analytics-code-body{background:#fbfcfe;color:#344054}
+.stats-page .exact-layout .analytics-code-body b{color:#98a2b3}
+.stats-page .code-purple{color:#7952b3}
+.stats-page .code-green{color:#16834a}
+.stats-page .code-orange{color:#b96b16}
+.stats-page .code-muted{color:#7b8798}
+.stats-page .analytics-editor-status{border-top-color:#e4e9f1;color:#687386}
+.stats-page .analytics-editor-status span:first-child{color:#16834a}
+.stats-page .wireframe-card{background:#f8fafc;border-color:#e2e8f0;color:#202938}
+.stats-page .wireframe-card img{border-color:#e2e8f0;background:#f1f4f8}
+.stats-page .wireframe-card small{color:#687386}
+.stats-page .analytics-table-row{border-bottom-color:#edf0f5;color:#687386}
+.stats-page .analytics-table-row strong{color:#202938}
+.stats-page .analytics-table-head{color:#8792a2}
+.stats-page .analytics-table-row i{background:#e8edf3}
+.stats-page .analytics-activity-item{border-bottom-color:#edf0f5}
+.stats-page .analytics-activity-item strong{color:#202938}
+.stats-page .analytics-activity-item small{color:#687386}
+.stats-page .activity-avatar{background:#fff5e9;border-color:#f0c58f;color:#a65d16}
+.stats-page .analytics-panel:hover{border-color:#cbd5e1}
