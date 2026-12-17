@@ -822,3 +822,19 @@ button,input,select,textarea{font:inherit}
 @media(hover:none){
   .project-cover:hover,.stats-page .analytics-panel:hover{transform:none !important}
 }
+
+
+/* Prefisso e numero telefonico affiancati nel modulo contatti */
+#contactForm .contact-phone-row{
+  display:grid;
+  grid-template-columns:minmax(88px,112px) minmax(0,1fr);
+  gap:12px;
+  align-items:end;
+  min-width:0;
+}
+#contactForm .contact-phone-row>div{min-width:0}
+#contactForm .contact-phone-row label{display:block}
+#contactForm .contact-phone-row input{width:100%;min-width:0}
+@media(max-width:520px){
+  #contactForm .contact-phone-row{grid-template-columns: minmax(82px,100px) minmax(0,1fr);gap:9px}
+}
