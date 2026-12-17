@@ -160,3 +160,21 @@ footer .wordmark{color:var(--ink);font-size:21px}footer p{margin:0}
 .service-card ul{list-style:none;padding:0;margin:0 0 22px;display:grid;gap:7px;flex:1;align-content:start}
 .service-card li::before{content:'✓';color:var(--blue);font-weight:700;margin-right:10px}
 @media(max-width:700px){.service-grid{grid-template-columns:minmax(0,1fr)}.service-card{padding:21px}.service-card .button{width:100%}}
+
+
+/* Statistiche portfolio: layout fluido, ottimizzato per desktop e ridimensionamento. */
+.portfolio-stats{margin-top:54px;padding:34px clamp(20px,3vw,38px);border:1px solid var(--line);border-radius:26px;background:linear-gradient(135deg,#f7f9ff 0%,#fff 58%,#f3f6ff 100%);overflow:hidden}
+.stats-heading{max-width:620px;margin:0 auto 26px;text-align:center}
+.stats-heading h3{font-size:clamp(25px,3vw,34px);letter-spacing:-.04em}
+.stats-heading>p:last-child{margin:10px 0 0;color:var(--text);font-size:14px}
+.stats-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.stat-card{display:flex;min-width:0;min-height:180px;flex-direction:column;align-items:flex-start;justify-content:center;padding:22px;border:1px solid #e6eaf2;border-radius:18px;background:rgba(255,255,255,.88);box-shadow:0 10px 28px rgba(24,39,75,.045)}
+.stat-icon{display:grid;width:36px;height:36px;place-items:center;margin-bottom:14px;border-radius:11px;background:#edf2ff;color:var(--blue);font-size:20px;font-weight:700}
+.stat-value{display:block;color:var(--ink);font-size:clamp(30px,3.2vw,42px);line-height:1.05;letter-spacing:-.05em;font-weight:750;font-variant-numeric:tabular-nums}
+.stat-label{margin-top:8px;color:var(--ink);font-size:14px;font-weight:700;line-height:1.35}
+.stat-card small{margin-top:5px;color:var(--text);font-size:12px;line-height:1.4}
+.stat-card-note .stat-value{font-size:clamp(23px,2.4vw,31px);letter-spacing:-.035em}
+@media(max-width:960px){.stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.portfolio-stats{margin-top:38px;padding:25px 16px;border-radius:20px}.stats-grid{gap:10px}.stat-card{min-height:155px;padding:16px}.stat-icon{margin-bottom:11px}.stat-label{font-size:13px}}
+@media(prefers-reduced-motion:no-preference){.stat-card{transition:transform .2s ease,box-shadow .2s ease}.stat-card:hover{transform:translateY(-3px);box-shadow:0 14px 32px rgba(24,39,75,.09)}}
+@media(prefers-reduced-motion:reduce){.stat-card{transition:none}}
