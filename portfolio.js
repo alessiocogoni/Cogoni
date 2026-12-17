@@ -315,21 +315,23 @@ contactForm.addEventListener('submit',async event=>{
   const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),60000);
   showContactStatus('Invio in corso… può volerci qualche secondo.');
   try {
-    const response=await fetch(contactEndpoint,{method:'POST',headers:{Accept:'application/json'},body:makePayload(values),signal:controller.signal});
+    const payload=Object.fromEntries(makePayload(values).entries());
+    const response=await fetch(contactEndpoint,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(payload),signal:controller.signal});
     const responseText=await response.text();
     let result={};
-    try { result=JSON.parse(responseText); } catch { /* Alcune risposte del servizio possono non essere JSON. */ }
-    // FormSubmit può restituire gli esiti come stringhe ("true"/"false").
-    // Un messaggio testuale generico non deve annullare una richiesta già accettata.
-    if(!response.ok||result.success===false||String(result.success).toLowerCase()==='false') {
-      throw new Error(result.message||'Il servizio non ha confermato la richiesta.');
+    try { result=JSON.parse(responseText); } catch { /* Una risposta non JSON non conferma l'invio. */ }
+    // FormSubmit può rispondere HTTP 200 anche quando rifiuta la richiesta:
+    // consideriamo riuscito solo l'esito esplicito success: "true".
+    if(!response.ok||String(result.success).toLowerCase()!=='true') {
+      throw new Error(result.message||'FormSubmit non ha accettato la richiesta. Verifica l’attivazione del modulo.');
     }
     // Do not discard any edits made while the network request was pending.
     const unchanged=JSON.stringify(readRequest())===JSON.stringify(values);
     showContactStatus(unchanged?'Richiesta inviata correttamente! Grazie per avermi contattato.':'La richiesta precedente è stata inviata correttamente. Le nuove modifiche sono ancora nel modulo.','ok');
     if(unchanged)contactForm.reset();fallbackText='';
-  } catch {
-    showContactStatus('Non è stato possibile confermare l’invio. I dati sono ancora nel modulo. Puoi attendere una risposta, riprovare oppure aprire una bozza email.','error');
+  } catch (error) {
+    const reason=error?.name==='AbortError'?'Il servizio ha impiegato troppo tempo a rispondere.':(error?.message||'Errore di rete o servizio temporaneamente non disponibile.');
+    showContactStatus('Invio non riuscito: '+reason+' I dati sono ancora nel modulo. Puoi riprovare oppure aprire una bozza email.','error');
     showFallback(readRequest());
   } finally {clearTimeout(timeout);sending=false;button.disabled=false;}
 });
