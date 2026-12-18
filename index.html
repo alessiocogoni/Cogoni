@@ -15,7 +15,7 @@
 <meta name="theme-color" content="#ffffff">
 <title>Alessio Cogoni | Web Developer in Sardegna: siti web ed e-commerce</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<script src="portfolio.js?v=resend-endpoint-20261218" defer>
+<script src="portfolio.js?v=contact-ajax-20261218-2" defer>
 </script>
 <script src="contact-selects.js?v=sky-selects-final-20261201" defer></script>
 
@@ -176,7 +176,7 @@
 <div class="contact-direct"><a href="mailto:acogoni06@gmail.com" class="contact-channel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18v14H3zM3 6l9 7 9-7"/></svg><span><strong>Scrivimi via email</strong><small>acogoni06@gmail.com</small></span><span aria-hidden="true">↗</span></a><a href="https://www.linkedin.com/in/alessiocogoni" target="_blank" rel="noopener noreferrer" class="contact-channel"><svg class="profile-icon" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M7.5 10v7m0-10h.01M11 17v-7m0 3a3 3 0 0 1 6 0v4"/></svg><span><strong>Contattami su LinkedIn</strong><small>Progetti e collaborazioni professionali</small></span><span aria-hidden="true">↗</span></a><a href="https://github.com/alessiocogoni" target="_blank" rel="noopener noreferrer" class="contact-channel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6 2 12l6 6m8-12 6 6-6 6m-2-15-4 18"/></svg><span><strong>Scopri il mio GitHub</strong><small>Progetti e codice</small></span><span aria-hidden="true">↗</span></a></div>
 <div class="contact-next"><h3>Cosa succede dopo?</h3><ol class="contact-steps"><li>Leggo la tua richiesta.</li><li>Ti ricontatto per approfondire le esigenze.</li><li>Valutiamo una proposta, tempi e costi.</li></ol><p>La richiesta non ti impegna ad acquistare un servizio.</p></div>
 </div>
-<form id="contactForm" action="/send-contact.php" method="POST">
+<form id="contactForm" action="/send-contact.php" method="POST" target="_self" onsubmit="return window.__contactAjaxReady === true;">
 <h3>Raccontami la tua idea</h3><p class="form-intro">Lascia i tuoi contatti e raccontami cosa ti serve. I campi con * sono obbligatori.</p>
 <div class="contact-fields">
 <div><label for="contactName">Nome e cognome *</label><input id="contactName" name="name" autocomplete="name" required maxlength="100"></div>
