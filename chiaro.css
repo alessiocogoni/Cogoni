@@ -276,3 +276,31 @@ button,input,select,textarea{font:inherit}
 @media(max-width:520px){
   #contactForm .contact-phone-row{grid-template-columns: minmax(82px,100px) minmax(0,1fr);gap:9px}
 }
+
+
+/* FIX definitivo: prefisso e telefono sempre sulla stessa riga */
+#contactForm .contact-fields > .contact-phone-row.contact-wide {
+  display: grid !important;
+  grid-template-columns: 112px minmax(0, 1fr) !important;
+  align-items: end !important;
+  gap: 12px !important;
+  width: 100% !important;
+  min-width: 0 !important;
+}
+#contactForm .contact-phone-row > .contact-phone-prefix,
+#contactForm .contact-phone-row > .contact-phone-number {
+  display: block !important;
+  width: 100% !important;
+  min-width: 0 !important;
+}
+#contactForm .contact-phone-row input {
+  display: block !important;
+  width: 100% !important;
+  min-width: 0 !important;
+}
+@media (max-width: 520px) {
+  #contactForm .contact-fields > .contact-phone-row.contact-wide {
+    grid-template-columns: 96px minmax(0, 1fr) !important;
+    gap: 9px !important;
+  }
+}
