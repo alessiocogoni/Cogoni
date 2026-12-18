@@ -26,10 +26,16 @@ function fixture(fetchImpl) {
   const links=[{dataset:{service:"commerce"},addEventListener(type,fn){this.click=fn;}}];
   const clipboard=[];
   const doc={getElementById:id=>nodes[id],querySelectorAll:()=>links};
-  const api=new Function("document","navigator","fetch","AbortController","setTimeout","clearTimeout","Event",source.slice(source.indexOf("const email = '"))+"\nreturn {selectService,readRequest,validateRequest,makePayload,requestText};")(doc,{clipboard:{writeText:async text=>clipboard.push(text)}},fetchImpl,AbortController,()=>1,()=>{},class {constructor(type){this.type=type;}});
+  const api=new Function("document","navigator","fetch","AbortController","setTimeout","clearTimeout","Event","FormData",source.slice(source.indexOf("const email = '"))+"\nreturn {selectService,readRequest,validateRequest,makePayload,requestText};")(doc,{clipboard:{writeText:async text=>clipboard.push(text)}},fetchImpl,AbortController,()=>1,()=>{},class {constructor(type){this.type=type;}},FormDataMock);
   return {nodes,api,links,clipboard,submit:()=>nodes.contactForm.events.submit({preventDefault(){}})};
 }
 const response=(data,ok=true)=>({ok,text:async()=>JSON.stringify(data)});
+class FormDataMock {
+  constructor(){this.values=new Map();}
+  set(key,value){this.values.set(key,String(value));}
+  entries(){return this.values.entries();}
+  [Symbol.iterator](){return this.entries();}
+}
 test("HTML IDs unique; every JavaScript ID exists; 4 project cards and 4 services",()=>{
   const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);assert.equal(ids.length,new Set(ids).size);
   for(const m of source.matchAll(/getElementById\('([^']+)'\)/g))assert.ok(ids.includes(m[1]),m[1]);
@@ -49,7 +55,7 @@ test("success only after provider accepts; payload includes optional details",as
   await f.submit();assert.equal(body["Tipo di richiesta"],"E-commerce");assert.equal(body["Budget indicativo"],"Da definire insieme");assert.equal(body["Tempistiche"],"Entro un mese");assert.equal(body._autoresponse,undefined);assert.equal(f.nodes.contactStatus.dataset.state,"ok");assert.equal(f.nodes.contactForm.resetCount,1);assert.equal(f.nodes.contactForm.button.disabled,false);
 });
 test("network failure, provider rejection and activation keep input and offer email fallback",async()=>{
-  for(const send of [async()=>{throw new TypeError("network");},async()=>response({success:false},500),async()=>response({success:true,message:"Please activate your form"})]){
+  for(const send of [async()=>{throw new TypeError("network");},async()=>response({success:false},500),async()=>response({success:"false",message:"This form needs Activation"})]){
     const f=fixture(send);await f.submit();assert.equal(f.nodes.contactStatus.dataset.state,"error");assert.equal(f.nodes.contactFallback.hidden,false);assert.equal(f.nodes.contactForm.resetCount,undefined);assert.equal(f.nodes.contactMessage.value,"Sito nuovo");assert.ok(decodeURIComponent(f.nodes.contactDraft.href).includes("Sito nuovo"));await f.nodes.contactCopy.events.click();assert.ok(f.clipboard[0].includes("E-commerce"));assert.equal(f.nodes.contactForm.button.disabled,false);
   }
 });
