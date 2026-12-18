@@ -259,10 +259,15 @@ function selectService(value) {
 }
 document.querySelectorAll('[data-service]').forEach(link => link.addEventListener('click', () => selectService(link.dataset.service)));
 function readRequest() {
-  const get = id => document.getElementById(id).value.trim();
-  const selected = id => {const node=document.getElementById(id);return node.value ? node.options[node.selectedIndex].text : '';};
+  // Alcuni campi facoltativi possono non essere presenti nelle versioni HTML
+  // già pubblicate: in quel caso restituiamo una stringa vuota senza bloccare il form.
+  const get = id => document.getElementById(id)?.value?.trim() ?? '';
+  const selected = id => {
+    const node = document.getElementById(id);
+    return node && node.value ? node.options[node.selectedIndex]?.text ?? '' : '';
+  };
   const prefix=get('contactPhonePrefix'),number=get('contactPhone');
-  return {name:get('contactName'),email:get('contactEmail'),phone_prefix:prefix,phone_number:number,phone:[prefix,number].filter(Boolean).join(' '),company:get('contactCompany'),type:selected('contactType'),budget:selected('contactBudget'),timing:selected('contactTiming'),message:get('contactMessage'),privacy:document.getElementById('contactPrivacy').checked,website:get('contactWebsite')};
+  return {name:get('contactName'),email:get('contactEmail'),phone_prefix:prefix,phone_number:number,phone:[prefix,number].filter(Boolean).join(' '),company:get('contactCompany'),type:selected('contactType'),budget:selected('contactBudget'),timing:selected('contactTiming'),message:get('contactMessage'),privacy:document.getElementById('contactPrivacy')?.checked ?? false,website:get('contactWebsite')};
 }
 function requestText(v) {
   return ['Nome: '+v.name,'Email: '+v.email,v.phone?'Telefono: '+v.phone:'',v.company?'Azienda: '+v.company:'','Servizio: '+v.type,v.budget?'Budget indicativo: '+v.budget:'',v.timing?'Tempistiche: '+v.timing:'','','Descrizione:',v.message].filter((line,i)=>line||i>=7).join('\n');
@@ -305,7 +310,7 @@ contactForm.addEventListener('submit',async event=>{
     target?.focus({preventScroll:false});
     return;
   }
-  if(document.getElementById('contactWebsite').value){showContactStatus('Invio bloccato. Riprova oppure usa il contatto diretto.','error');return;}
+  if(document.getElementById('contactWebsite')?.value){showContactStatus('Invio bloccato. Riprova oppure usa il contatto diretto.','error');return;}
   const button=contactForm.querySelector('button[type="submit"]');
   sending=true;button.disabled=true;fallback.hidden=true;
   const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),60000);
