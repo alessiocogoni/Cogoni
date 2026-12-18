@@ -4,7 +4,6 @@ html[data-vista="faq"] main > section:not(#faq),
 html[data-vista="metodo"] main > section:not(#metodo),
 html[data-vista="servizi"] main > section:not(#servizi),
 html[data-vista="progetti"] main > section:not(#progetti),
-html[data-vista="statistiche"] main > section:not(#statistiche),
 html[data-vista="contatti"] main > section:not(#contatti) { display: none; }
 
 /* In home i social ci sono gia: niente doppioni nel pie di pagina */
