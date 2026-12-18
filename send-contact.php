@@ -28,7 +28,8 @@ if (!is_file($configPath)) {
 // Supporta sia un file di configurazione che restituisce un array,
 // sia un file che definisce $apiKey o $config.
 $configResult = require $configPath;
-$apiKey = $apiKey ?? (is_array($configResult) ? ($configResult['api_key'] ?? '') : '');
+$configValues = is_array($configResult) ? $configResult : (isset($config) && is_array($config) ? $config : []);
+$apiKey = $apiKey ?? ($configValues['api_key'] ?? '');
 if (!is_string($apiKey) || trim($apiKey) === '') {
     error_log('send-contact.php: API key Resend non configurata.');
     respond(500, 'Servizio temporaneamente non disponibile.');
