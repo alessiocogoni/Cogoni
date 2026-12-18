@@ -244,7 +244,7 @@ const contactStatus = document.getElementById('contactStatus');
 const fallback = document.getElementById('contactFallback');
 const draft = document.getElementById('contactDraft');
 const copy = document.getElementById('contactCopy');
-const contactEndpoint = 'https://formsubmit.co/ajax/' + email;
+const contactEndpoint = '/send-contact.php';
 // Gestiamo la validazione nel submit per mostrare sempre un feedback chiaro,
 // anche quando i select personalizzati non superano la validazione nativa.
 contactForm.noValidate = true;
@@ -262,7 +262,7 @@ function readRequest() {
   const get = id => document.getElementById(id).value.trim();
   const selected = id => {const node=document.getElementById(id);return node.value ? node.options[node.selectedIndex].text : '';};
   const prefix=get('contactPhonePrefix'),number=get('contactPhone');
-  return {name:get('contactName'),email:get('contactEmail'),phone:[prefix,number].filter(Boolean).join(' '),company:get('contactCompany'),type:selected('contactType'),budget:selected('contactBudget'),timing:selected('contactTiming'),message:get('contactMessage'),privacy:document.getElementById('contactPrivacy').checked};
+  return {name:get('contactName'),email:get('contactEmail'),phone_prefix:prefix,phone_number:number,phone:[prefix,number].filter(Boolean).join(' '),company:get('contactCompany'),type:selected('contactType'),budget:selected('contactBudget'),timing:selected('contactTiming'),message:get('contactMessage'),privacy:document.getElementById('contactPrivacy').checked,website:get('contactWebsite')};
 }
 function requestText(v) {
   return ['Nome: '+v.name,'Email: '+v.email,v.phone?'Telefono: '+v.phone:'',v.company?'Azienda: '+v.company:'','Servizio: '+v.type,v.budget?'Budget indicativo: '+v.budget:'',v.timing?'Tempistiche: '+v.timing:'','','Descrizione:',v.message].filter((line,i)=>line||i>=7).join('\n');
@@ -276,15 +276,11 @@ function validateRequest(v) {
   return '';
 }
 function makePayload(v) {
-  const payload = new FormData(contactForm);
-  payload.set('name',v.name);payload.set('email',v.email);payload.set('phone',v.phone||'Non indicato');payload.set('message',v.message);
-  payload.set('Azienda',v.company||'Non indicata');payload.set('Tipo di richiesta',v.type);
-  payload.set('Budget indicativo',v.budget||'Non indicato');payload.set('Tempistiche',v.timing||'Non indicate');
-  payload.set('Informativa privacy','Presa visione');
-  payload.set('_subject','Nuova richiesta cliente – '+v.type);
-  payload.set('_replyto',v.email);
-  payload.set('_template','box');payload.set('_captcha','false');payload.set('_url','https://alessiocogoni.com/');
-  return payload;
+  return {
+    name:v.name,email:v.email,phone_prefix:v.phone_prefix,phone_number:v.phone_number,
+    company:v.company,type:v.type,budget:v.budget,timing:v.timing,message:v.message,
+    privacy_read:v.privacy?'yes':'',website:v.website
+  };
 }
 function showContactStatus(text,state='info') {
   contactStatus.textContent=text;contactStatus.dataset.state=state;
@@ -316,14 +312,14 @@ contactForm.addEventListener('submit',async event=>{
   showContactStatus('Invio in corso… può volerci qualche secondo.');
   try {
     const payload=makePayload(values);
-    const response=await fetch(contactEndpoint,{method:'POST',headers:{Accept:'application/json'},body:payload,signal:controller.signal});
+    const response=await fetch(contactEndpoint,{method:'POST',headers:{Accept:'application/json','Content-Type':'application/json'},body:JSON.stringify(payload),signal:controller.signal});
     const responseText=await response.text();
     let result={};
     try { result=JSON.parse(responseText); } catch { /* Una risposta non JSON non conferma l'invio. */ }
     // FormSubmit può rispondere HTTP 200 anche quando rifiuta la richiesta:
     // consideriamo riuscito solo l'esito esplicito success: "true".
     if(!response.ok||String(result.success).toLowerCase()!=='true') {
-      throw new Error(result.message||'FormSubmit non ha accettato la richiesta. Verifica l’attivazione del modulo.');
+      throw new Error(result.message||'Il server non ha accettato la richiesta.');
     }
     // Do not discard any edits made while the network request was pending.
     const unchanged=JSON.stringify(readRequest())===JSON.stringify(values);
