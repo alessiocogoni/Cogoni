@@ -336,5 +336,6 @@ contactForm.addEventListener('submit',async event=>{
     showFallback(readRequest());
   } finally {clearTimeout(timeout);sending=false;button.disabled=false;}
 });
+window.__contactAjaxReady = true;
 contactForm.addEventListener('input',()=>{if(!sending){if(!fallback.hidden)showFallback(readRequest());else fallbackText='';if(contactStatus.dataset.state==='ok')showContactStatus('');}});
 document.getElementById('year').textContent=new Date().getFullYear();
