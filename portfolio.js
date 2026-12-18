@@ -322,7 +322,7 @@ contactForm.addEventListener('submit',async event=>{
     try { result=JSON.parse(responseText); } catch { /* Una risposta non JSON non conferma l'invio. */ }
     // FormSubmit può rispondere HTTP 200 anche quando rifiuta la richiesta:
     // consideriamo riuscito solo l'esito esplicito success: "true".
-    if(!response.ok||result.success===false||String(result.success).toLowerCase()==='false') {
+    if(!response.ok||String(result.success).toLowerCase()!=='true') {
       throw new Error(result.message||'FormSubmit non ha accettato la richiesta. Verifica l’attivazione del modulo.');
     }
     // Do not discard any edits made while the network request was pending.
