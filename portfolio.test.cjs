@@ -14,7 +14,7 @@ function fixture(fetchImpl) {
     querySelector(){return this.button;}
     reset(){this.resetCount=(this.resetCount||0)+1;}
   }
-  const names=["contactForm","contactStatus","contactFallback","contactDraft","contactCopy","contactName","contactCompany","contactEmail","contactType","contactBudget","contactTiming","contactMessage","contactPrivacy","contactWebsite","year"];
+  const names=["contactForm","contactStatus","contactFallback","contactDraft","contactCopy","contactName","contactCompany","contactEmail","contactPhonePrefix","contactPhone","contactType","contactBudget","contactTiming","contactMessage","contactPrivacy","contactWebsite","year"];
   const nodes=Object.fromEntries(names.map(id=>[id,new Node()]));
   Object.assign(nodes.contactName,{value:"Cliente demo"});
   nodes.contactEmail.value="test@example.test";nodes.contactCompany.value="Demo";
@@ -29,7 +29,7 @@ function fixture(fetchImpl) {
   const api=new Function("document","navigator","fetch","AbortController","setTimeout","clearTimeout","Event",source.slice(source.indexOf("const email = '"))+"\nreturn {selectService,readRequest,validateRequest,makePayload,requestText};")(doc,{clipboard:{writeText:async text=>clipboard.push(text)}},fetchImpl,AbortController,()=>1,()=>{},class {constructor(type){this.type=type;}});
   return {nodes,api,links,clipboard,submit:()=>nodes.contactForm.events.submit({preventDefault(){}})};
 }
-const response=(data,ok=true)=>({ok,json:async()=>data});
+const response=(data,ok=true)=>({ok,text:async()=>JSON.stringify(data)});
 test("HTML IDs unique; every JavaScript ID exists; 4 project cards and 4 services",()=>{
   const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);assert.equal(ids.length,new Set(ids).size);
   for(const m of source.matchAll(/getElementById\('([^']+)'\)/g))assert.ok(ids.includes(m[1]),m[1]);
